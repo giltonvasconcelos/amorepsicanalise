@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://giltonvasconcelos.github.io/amorepsicanalise/sitemap.xml
