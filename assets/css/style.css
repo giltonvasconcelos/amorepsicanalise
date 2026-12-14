@@ -115,3 +115,82 @@ body.menu-oculto .menu-fab{display:inline-flex}
   .hero{padding-top:78px}
   main>section:first-child{padding-top:64px}
 }
+
+/* ===== Tema saúde mental: cores suaves, chamativas e legíveis ===== */
+:root{--bg:#f8f6f0;--surface:#ffffff;--ink:#22392e;--muted:#54685a;--green:#2e7d5b;--green-deep:#1e4d36;--sage:#e3efe4;--sage-2:#eef4ec;--lav:#e9e4f4;--lav-2:#f2eff9;--lav-ink:#54448a;--terra:#c96f4a;--terra-deep:#a9552f;--sand:#faf3e7;--sky:#e2eef4;--line:#e2dccb}
+body{background:var(--bg);color:var(--ink)}
+h1,h2,h3{color:var(--green-deep)}
+a{color:var(--green-deep)}
+a:hover{color:var(--terra-deep)}
+.eyebrow{color:var(--terra-deep)}
+.hero{background:linear-gradient(135deg,#e3efe4 0%,#e9e4f4 58%,#f6e8d8 100%);color:var(--ink)}
+.hero h1{color:var(--green-deep)}
+.hero p{color:#3d5546}
+.hero .eyebrow{color:var(--terra-deep)}
+.btn{background:var(--green);color:#fff;border-color:var(--green)}
+.btn:hover{background:var(--green-deep);color:#fff}
+.btn-wine{background:var(--lav-ink);border-color:var(--lav-ink)}
+.btn-wine:hover{background:#43366e}
+.btn-terra{background:var(--terra-deep);border-color:var(--terra-deep);color:#fff}
+.btn-terra:hover{background:#8f4525;color:#fff}
+.btn-light{background:#fff;color:var(--green-deep);border:2px solid var(--green)}
+.btn-light:hover{background:var(--sage);color:var(--green-deep)}
+.btn-lg{padding:14px 30px;font-size:1.05rem;border-radius:999px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(30,77,54,.06)}
+.tag{background:var(--sage);color:var(--green-deep)}
+.tag-lav{background:var(--lav);color:var(--lav-ink)}
+.tag-terra{background:#f6e3d5;color:var(--terra-deep)}
+.notice{background:var(--lav-2);border:1px solid var(--lav);color:var(--ink)}
+.quote{border-left:4px solid var(--terra);background:#fdf6ee}
+.filters button{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.sidebar{background:linear-gradient(180deg,#245c40 0%,#2e7d5b 60%,#357a5c 100%)}
+.side-nav a.active{background:#f2ead8;color:var(--green-deep);border-left-color:var(--terra)}
+.menu-fab{background:var(--green)}
+footer.site{background:var(--green-deep)}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px}
+/* seções landing */
+.sec-sage{background:var(--sage-2)}
+.sec-lav{background:var(--lav-2)}
+.sec-sand{background:var(--sand)}
+.sec-white{background:#fff}
+.landing-hero{text-align:center;padding:64px 0 52px;background:linear-gradient(135deg,#e3efe4 0%,#e9e4f4 55%,#f6e8d8 100%)}
+.landing-hero h1{font-size:2.3rem;max-width:760px;margin:14px auto 16px;line-height:1.2}
+.landing-hero p.lead{max-width:680px;margin:0 auto 26px;font-size:1.12rem;color:#3d5546}
+.pill-badge{display:inline-block;background:#fff;border:1.5px solid var(--terra);color:var(--terra-deep);font-weight:700;padding:7px 18px;border-radius:999px;font-size:.92rem}
+.pill-badge-green{border-color:var(--green);color:var(--green-deep)}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.microcopy{font-size:.88rem;color:var(--muted);margin-top:14px}
+.mfo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}
+.mfo-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(30,77,54,.06)}
+.mfo-card h3{margin-top:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:24px;counter-reset:passo}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.step::before{counter-increment:passo;content:counter(passo);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:1.05rem;margin-bottom:12px}
+.step h3{margin:0 0 8px}
+.bars{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+.bar-row{display:grid;grid-template-columns:200px 1fr 64px;align-items:center;gap:12px}
+.bar-label{font-weight:600;color:var(--ink)}
+.bar-track{background:#eee9da;border-radius:999px;height:22px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),#4da67e)}
+.bar-fill.lav{background:linear-gradient(90deg,var(--lav-ink),#8a7bb8)}
+.bar-fill.terra{background:linear-gradient(90deg,var(--terra-deep),var(--terra))}
+.bar-value{font-weight:700;color:var(--green-deep)}
+@media(max-width:640px){.bar-row{grid-template-columns:1fr;gap:4px}}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:22px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.stat b{display:block;font-size:1.9rem;color:var(--green-deep);font-family:Georgia,serif}
+.stat span{color:var(--muted);font-size:.92rem}
+.option-card{display:flex;flex-direction:column}
+.option-card .btn{margin-top:auto;align-self:flex-start}
+.option-destaque{border:2px solid var(--terra);background:#fdf6ee}
+.duas-colunas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
+details.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+details.faq-item summary{font-weight:700;color:var(--green-deep);cursor:pointer}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 4px 18px rgba(30,77,54,.08);max-width:640px;margin:24px auto 0}
+.form-card label{display:block;font-weight:600;margin:14px 0 6px;color:var(--green-deep)}
+.form-card input,.form-card select,.form-card textarea{width:100%;padding:11px 13px;font-size:1rem}
+.cta-band{background:linear-gradient(135deg,#245c40,#2e7d5b);color:#fff;text-align:center;padding:48px 0}
+.cta-band h2{color:#fff}
+.cta-band p{color:#e3efe4;max-width:640px;margin:0 auto 22px}
