@@ -39,3 +39,30 @@
     });
   }
 })();
+
+// Menu lateral verde: abre/fecha, some após escolher uma opção, fecha com Esc/backdrop
+(function () {
+  var body = document.body;
+  var fab = document.getElementById('abrir-menu');
+  var fechar = document.getElementById('fechar-menu');
+  var backdrop = document.getElementById('menu-backdrop');
+  var mq = window.matchMedia('(max-width: 900px)');
+  function lembrarOculto(v) { try { sessionStorage.setItem('ap-menu-oculto', v ? '1' : '0'); } catch (e) {} }
+  if (fab) fab.addEventListener('click', function () {
+    if (mq.matches) { body.classList.add('menu-aberto'); }
+    else { body.classList.remove('menu-oculto'); lembrarOculto(false); }
+  });
+  if (fechar) fechar.addEventListener('click', function () {
+    if (mq.matches) { body.classList.remove('menu-aberto'); }
+    else { body.classList.add('menu-oculto'); lembrarOculto(true); }
+  });
+  if (backdrop) backdrop.addEventListener('click', function () { body.classList.remove('menu-aberto'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') body.classList.remove('menu-aberto'); });
+  document.querySelectorAll('.side-nav a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      // o menu some após abrir uma das opções
+      body.classList.remove('menu-aberto');
+      if (!mq.matches) { lembrarOculto(true); }
+    });
+  });
+})();
