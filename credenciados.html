@@ -30,14 +30,14 @@ footer{color:#607d8b;font-size:.88rem;padding:18px 0 30px;text-align:center}
 <p>Triunfo/PE · 17 de dezembro de 2026 · Stella Maris</p>
 </header>
 <main class="wrap">
-<p class="atualizado">Lista atualizada às <strong>08:07</strong>. Cada pessoa aparece uma única vez, com seu eixo e os horários de presença da manhã e da tarde.</p>
+<p class="atualizado">Lista atualizada às <strong>08:08</strong>. Cada pessoa aparece uma única vez, com seu eixo e os horários de presença da manhã e da tarde.</p>
 <button type="button" id="btn-atualizar" style="width:100%;padding:16px;font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:12px;background:#146c2e;color:#fff;cursor:pointer;margin:6px 0 4px">↻ Atualizar lista agora</button>
 <p class="atualizado" id="msg-atualizar" hidden style="text-align:center;font-weight:700;color:#146c2e">Atualização solicitada ✓ — a lista nova aparece em cerca de 1 minuto. Esta página recarrega sozinha.</p>
 <div class="resumo">
-<div class="card"><b>39</b>credenciados</div>
-<div class="card"><b>39</b>presença — manhã</div>
+<div class="card"><b>40</b>credenciados</div>
+<div class="card"><b>40</b>presença — manhã</div>
 <div class="card"><b>0</b>presença — tarde</div>
-<div class="card"><b>10 · 9 · 9 · 11</b>Eixos I · II · III · IV</div>
+<div class="card"><b>10 · 9 · 10 · 11</b>Eixos I · II · III · IV</div>
 </div>
 <input type="search" id="busca" placeholder="Buscar seu nome..." aria-label="Buscar seu nome">
 <table>
@@ -64,9 +64,10 @@ footer{color:#607d8b;font-size:.88rem;padding:18px 0 30px;text-align:center}
 <tr><td>Pedro Pereira de Lima</td><td>EIXO II</td><td>07:59</td><td>—</td></tr>
 <tr><td>Rosania Pereira Marques</td><td>EIXO II</td><td>08:05</td><td>—</td></tr>
 <tr><td>Sara Raquel da Costa</td><td>EIXO II</td><td>07:52</td><td>—</td></tr>
-<tr class="eixo-head"><td colspan="4">EIXO III <small>— Desafios do SUS em defesa da vida, da saúde e da terra: emergências climáticas e justiça socioambiental · 9 credenciado(s)</small></td></tr>
+<tr class="eixo-head"><td colspan="4">EIXO III <small>— Desafios do SUS em defesa da vida, da saúde e da terra: emergências climáticas e justiça socioambiental · 10 credenciado(s)</small></td></tr>
 <tr><td>Andreza Jayane Nunes de Siqueira</td><td>EIXO III</td><td>07:26</td><td>—</td></tr>
 <tr><td>Flávia Cauany Gomes Barbosa</td><td>EIXO III</td><td>07:38</td><td>—</td></tr>
+<tr><td>Francisca Alves da Silva</td><td>EIXO III</td><td>08:07</td><td>—</td></tr>
 <tr><td>Gislaine Pricila de Lima Magalhães Silva</td><td>EIXO III</td><td>08:02</td><td>—</td></tr>
 <tr><td>Jane Cleide Lima Custódio</td><td>EIXO III</td><td>08:04</td><td>—</td></tr>
 <tr><td>Keyla Syara Quinto Nunes</td><td>EIXO III</td><td>07:58</td><td>—</td></tr>
@@ -96,7 +97,7 @@ document.getElementById('btn-atualizar').addEventListener('click',function(){
   btn.disabled=true;
   btn.textContent='Solicitando atualização...';
   var fd=new FormData();
-  fd.append('entry.__ENTRY_SOLICITACAO__','atualizar');
+  fd.append('entry.953132906','atualizar');
   fetch('https://docs.google.com/forms/d/e/1FAIpQLScecbeKBTRgoMFdmB0AdWyWYU3WxFfqyINOO6fx0W6X4_gb6g/formResponse',{method:'POST',mode:'no-cors',body:fd}).then(function(){
     btn.textContent='✓ Atualização solicitada';
     document.getElementById('msg-atualizar').hidden=false;
