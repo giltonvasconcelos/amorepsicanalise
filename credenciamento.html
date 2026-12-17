@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Credenciamento — Etapa Municipal da 11ª CES · Triunfo/PE</title>
+<style>
+  :root{
+    --bg:#eef4f2; --surface:#ffffff; --surface2:#e3eeea;
+    --ink:#10231f; --muted:#43564f; --line:#c9d8d2;
+    --teal:#0b5f56; --teal-dark:#08463f; --teal-soft:#d9ebe5;
+    --amber:#b45309; --amber-soft:#fdf0dd;
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1714; --surface:#15241f; --surface2:#1b2f28;
+      --ink:#eef6f2; --muted:#b3c6bd; --line:#2c453b;
+      --teal:#2ea894; --teal-dark:#5cc7b4; --teal-soft:#173a32;
+      --amber:#f2b25c; --amber-soft:#3a2a12;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:18px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px 40px}
+
+  header{
+    background:var(--teal-dark); color:#fff;
+    padding:28px 16px 24px; text-align:center;
+  }
+  @media (prefers-color-scheme: dark){ header{background:#0a2e29} }
+  header .kicker{
+    font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#a7d8cc;margin:0 0 8px;
+  }
+  header h1{font-size:clamp(26px,6.5vw,38px);line-height:1.15;margin:0 0 8px;font-weight:800}
+  header .sub{margin:0;font-size:17px;color:#d7ece5;font-weight:600}
+  header .tema{margin:14px auto 0;max-width:560px;font-size:15px;color:#bfe0d5;font-style:italic}
+
+  .instrucao{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;margin:18px 0 0;font-size:18px;
+  }
+  .instrucao strong{color:var(--teal-dark)}
+
+  .busca{margin-top:22px}
+  label.campo{display:block;font-weight:800;font-size:19px;margin-bottom:8px}
+  .campo-wrap{position:relative}
+  input[type="search"]{
+    width:100%;min-height:60px;font-size:19px;padding:14px 48px 14px 16px;
+    border:2px solid var(--teal);border-radius:14px;background:var(--surface);color:var(--ink);
+    outline:none;-webkit-appearance:none;appearance:none;
+  }
+  input[type="search"]:focus{box-shadow:0 0 0 4px var(--teal-soft)}
+  .limpar{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:44px;height:44px;border:0;border-radius:50%;background:var(--surface2);
+    color:var(--ink);font-size:20px;cursor:pointer;display:none;line-height:1;
+  }
+  .dica{color:var(--muted);font-size:15px;margin:8px 2px 0}
+
+  .sugestoes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+  .sugestoes button{
+    width:100%;min-height:60px;text-align:left;cursor:pointer;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:12px 16px;color:var(--ink);font:inherit;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .sugestoes button:active{background:var(--teal-soft)}
+  .sugestoes .nome{font-weight:700;font-size:18px}
+  .chip{
+    flex:none;font-size:13px;font-weight:800;letter-spacing:.04em;
+    background:var(--teal-soft);color:var(--teal-dark);
+    border-radius:999px;padding:5px 11px;white-space:nowrap;
+  }
+  .nenhum{
+    margin-top:12px;background:var(--amber-soft);border:1px solid var(--amber);
+    border-radius:14px;padding:14px 16px;font-size:16px;
+  }
+  .aviso-dup{
+    margin-top:12px;background:var(--amber-soft);border-radius:14px;
+    padding:12px 16px;font-size:15.5px;
+  }
+
+  .cartao{
+    display:none;margin-top:22px;background:var(--surface);
+    border:2px solid var(--teal);border-radius:20px;padding:22px 20px;
+  }
+  .cartao.aberto{display:block}
+  .cartao .ola{margin:0;color:var(--muted);font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .cartao .nome{margin:4px 0 14px;font-size:clamp(24px,6vw,32px);font-weight:800;line-height:1.2}
+  .eixo-box{background:var(--teal-soft);border-radius:14px;padding:16px}
+  .eixo-box .seu-eixo{margin:0;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dark)}
+  .eixo-box .eixo{margin:2px 0 6px;font-size:clamp(30px,8vw,40px);font-weight:900;color:var(--teal-dark);line-height:1.1}
+  .eixo-box .tema-eixo{margin:0;font-size:17.5px;font-weight:600}
+  .conducao{margin:14px 2px 0;font-size:16.5px;color:var(--muted)}
+  .conducao strong{color:var(--ink)}
+
+  .confirmar{margin:20px 0 0;font-weight:800;font-size:19px}
+  .botoes{display:grid;gap:12px;margin-top:12px}
+  @media (min-width:560px){.botoes{grid-template-columns:1fr 1fr}}
+  .btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:76px;padding:14px 16px;border-radius:16px;text-decoration:none;text-align:center;
+    font-size:19px;font-weight:800;line-height:1.25;
+  }
+  .btn small{font-size:14px;font-weight:600;opacity:.85}
+  .btn-manha{background:var(--teal);color:#fff}
+  .btn-manha:active{background:var(--teal-dark)}
+  .btn-tarde{background:var(--surface);color:var(--teal-dark);border:2.5px solid var(--teal)}
+  .btn-tarde:active{background:var(--teal-soft)}
+  @media (prefers-color-scheme: dark){ .btn-manha{color:#06231e} }
+  .aviso-form{margin:14px 2px 0;font-size:16px;color:var(--muted)}
+  .aviso-form strong{color:var(--ink)}
+  .trocar{
+    margin-top:16px;background:none;border:0;color:var(--teal-dark);
+    font:inherit;font-size:16px;font-weight:700;text-decoration:underline;
+    cursor:pointer;min-height:44px;padding:8px 4px;
+  }
+
+  .nao-encontrei{
+    margin-top:30px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px;
+  }
+  .nao-encontrei h2{margin:0 0 8px;font-size:21px}
+  .nao-encontrei p{margin:0 0 16px;color:var(--muted);font-size:16.5px}
+  .btn-local{
+    display:flex;align-items:center;justify-content:center;min-height:62px;
+    border:2px solid var(--ink);border-radius:14px;color:var(--ink);
+    text-decoration:none;font-weight:800;font-size:17.5px;padding:12px 16px;text-align:center;
+  }
+  .btn-local:active{background:var(--surface2)}
+
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
+  footer h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .prog{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .prog li{
+    display:flex;gap:14px;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:16.5px;
+  }
+  .prog li:last-child{border-bottom:0}
+  .prog .hora{flex:none;width:104px;font-weight:800;color:var(--teal-dark)}
+  .agua{
+    margin-top:18px;background:var(--amber-soft);border-radius:14px;
+    padding:14px 16px;font-size:16.5px;font-weight:600;
+  }
+  .rodape{margin-top:18px;color:var(--muted);font-size:14.5px;text-align:center}
+
+  [hidden]{display:none!important}
+  .pergunta{margin:22px 0 6px;font-size:clamp(24px,6vw,32px);font-weight:800;line-height:1.2;text-align:center}
+  .pergunta-sub{margin:0 0 18px;text-align:center;color:var(--muted);font-size:16.5px}
+  .btn-escolha{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    width:100%;min-height:88px;padding:16px;border-radius:18px;cursor:pointer;
+    font:inherit;font-size:21px;font-weight:800;line-height:1.25;text-align:center;
+  }
+  .btn-escolha small{font-size:15px;font-weight:600;opacity:.88}
+  .btn-sim{background:var(--teal);color:#fff;border:2.5px solid var(--teal)}
+  .btn-sim:active{background:var(--teal-dark)}
+  .btn-nao{background:var(--surface);color:var(--teal-dark);border:2.5px solid var(--teal)}
+  .btn-nao:active{background:var(--teal-soft)}
+  @media (prefers-color-scheme: dark){ .btn-sim{color:#06231e} }
+  .escolhas{display:grid;gap:14px}
+  .voltar{
+    margin-top:14px;background:none;border:0;color:var(--teal-dark);
+    font:inherit;font-size:16px;font-weight:700;text-decoration:underline;
+    cursor:pointer;min-height:44px;padding:8px 4px;
+  }
+  .form-local{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+  .form-local h2{margin:0 0 6px;font-size:24px;line-height:1.2}
+  .form-local .intro{margin:0;color:var(--muted);font-size:17px}
+  .btn-sortear{
+    width:100%;min-height:76px;margin-top:20px;border:0;border-radius:16px;cursor:pointer;
+    background:var(--teal);color:#fff;font:inherit;font-size:21px;font-weight:800;padding:15px;
+  }
+  .btn-sortear:active{background:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .btn-sortear{color:#06231e} }
+  .ja-inscrito{display:block;margin:8px auto 0}
+  .final{margin-top:22px;background:var(--surface);border:2px solid var(--teal);border-radius:20px;padding:22px 20px}
+  .final .ok{margin:0;font-size:clamp(23px,6vw,30px);font-weight:800;line-height:1.25}
+  .final .guarde{margin:8px 0 16px;font-size:17.5px;color:var(--muted)}
+  .final .eixo-box .eixo{font-size:clamp(40px,11vw,56px);letter-spacing:.01em}
+  .final .btn-inscricao{margin-top:12px}
+  .btn-voltar-inicio{
+    width:100%;min-height:58px;margin-top:18px;border:2px solid var(--ink);border-radius:14px;
+    background:var(--surface);color:var(--ink);font:inherit;font-size:17.5px;font-weight:800;cursor:pointer;padding:12px;
+  }
+  .btn-voltar-inicio:active{background:var(--surface2)}
+</style>
+
+<style>
+.confirmado{background:#e7f6ec;border:2px solid #1d7a3a;border-radius:12px;padding:16px;margin:14px 0;text-align:center}
+.confirmado .ok-grande{font-size:1.35rem;font-weight:800;color:#146c2e;margin:0 0 6px}
+.confirmado .hora-reg{margin:0;color:#333}
+.campo-form{display:block;margin:12px 0;text-align:left}
+.campo-form span{display:block;font-weight:700;margin-bottom:6px}
+.campo-form input[type=text],.campo-form input[type=tel],.campo-form input[type=email]{width:100%;padding:14px;font:inherit;border:2px solid #999;border-radius:10px;box-sizing:border-box}
+.campo-check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;text-align:left}
+.campo-check input{width:22px;height:22px;margin-top:2px;flex:none}
+.btn-enviar{width:100%;padding:16px;font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:12px;background:#146c2e;color:#fff;cursor:pointer}
+.btn-enviar:disabled{opacity:.55}
+.erro-form{color:#b00020;font-weight:700}
+.aviso-12h{background:#fff3cd;border:2px solid #b8860b;border-radius:12px;padding:14px;margin:12px 0;font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <p class="kicker">Conselho Municipal de Saúde</p>
+  <h1>Credenciamento — Etapa Municipal da 11ª CES</h1>
+  <p class="sub">Triunfo/PE · 17 de dezembro de 2026 · Stella Maris</p>
+  <p class="tema">“Saúde, Democracia, Soberania e SUS: cuidar do povo é cuidar do Brasil”</p>
+</header>
+
+<main class="wrap">
+
+  <section id="tela-inicial" aria-label="Você já fez sua inscrição?">
+    <h2 class="pergunta">Você já fez sua inscrição?</h2>
+    <p class="pergunta-sub">Confirme sua presença de manhã e novamente à tarde.</p>
+    <div class="escolhas">
+      <button type="button" class="btn-escolha btn-sim" id="btn-ja-inscrito">
+        Sim, já me inscrevi
+        <small>buscar meu nome e confirmar presença</small>
+      </button>
+      <button type="button" class="btn-escolha btn-nao" id="btn-quero-inscrever">
+        Não, quero me inscrever agora
+        <small>fazer a inscrição aqui, no local</small>
+      </button>
+    </div>
+  </section>
+
+  <div id="fluxo-sim" hidden>
+  <button type="button" class="voltar" data-voltar-inicio>← Voltar</button>
+  <p class="instrucao">Digite seu nome e toque nele: seu eixo aparece e a presença é confirmada aqui mesmo, sem abrir outro formulário. <strong>Confirme de manhã e novamente à tarde.</strong></p>
+
+  <section class="busca" aria-label="Buscar seu nome">
+    <label class="campo" for="nome">Digite seu nome completo</label>
+    <div class="campo-wrap">
+      <input type="search" id="nome" autocomplete="off" autocapitalize="words"
+             placeholder="Ex.: Maria da Silva" aria-describedby="dica">
+      <button type="button" class="limpar" id="limpar" aria-label="Limpar busca">✕</button>
+    </div>
+    <p class="dica" id="dica">Comece a digitar e toque no seu nome quando ele aparecer. Não precisa digitar os acentos.</p>
+    <div id="resultados" aria-live="polite"></div>
+  </section>
+
+  <section class="cartao" id="cartao" aria-live="polite">
+    <p class="ola">Participante</p>
+    <p class="nome" id="c-nome"></p>
+    <div class="eixo-box">
+      <p class="seu-eixo">Seu eixo</p>
+      <p class="eixo" id="c-eixo"></p>
+      <p class="tema-eixo" id="c-tema"></p>
+    </div>
+    <p class="conducao">Condução do eixo: <strong id="c-conducao"></strong></p>
+
+    <div class="confirmado" id="confirmado" hidden>
+      <p class="ok-grande">✓ Presença confirmada</p>
+      <p class="hora-reg" id="hora-reg"></p>
+    </div>
+    <p class="confirmar" id="confirmar-txt">Toque no botão para confirmar sua presença. O período (manhã ou tarde) é registrado automaticamente pela hora.</p>
+    <div class="botoes">
+      <button type="button" class="btn btn-manha" id="btn-confirmar">
+        Confirmar presença
+        <small id="btn-confirmar-sub">registro automático pela hora</small>
+      </button>
+    </div>
+    <p class="aviso-form" id="aviso-fallback" hidden>Sem conexão no momento. <a id="link-fallback" href="#" target="_blank" rel="noopener">Toque aqui para confirmar pelo formulário</a> ou procure a mesa.</p>
+    <button type="button" class="trocar" id="trocar">← Não sou eu — buscar outro nome</button>
+  </section>
+
+  <section class="nao-encontrei">
+    <h2>Não encontrei meu nome</h2>
+    <p>Confira a grafia ou faça sua inscrição agora mesmo pelo botão abaixo — primeiro você sorteia o seu eixo.</p>
+    <button type="button" class="btn-local" id="btn-local-busca" style="width:100%;background:var(--surface);font:inherit;cursor:pointer">Fazer inscrição no local agora</button>
+  </section>
+  </div>
+
+  <section class="form-local" id="fluxo-nao" hidden aria-label="Inscrição no local">
+    <h2>Inscrição no local</h2>
+    <p class="intro">A inscrição leva 1 minuto. Primeiro, sorteie aqui o seu eixo de discussão; depois, preencha seus dados e confirme — a presença da manhã fica registrada automaticamente.</p>
+    <button type="button" class="btn-sortear" id="btn-sortear">Sortear meu eixo</button>
+    <button type="button" class="voltar ja-inscrito" id="link-ja-inscrito">Já me inscrevi — buscar meu nome</button>
+  </section>
+
+  <section class="final" id="tela-final" hidden aria-live="polite" aria-label="Seu eixo sorteado e inscrição">
+    <p class="ok">Seu eixo foi sorteado!</p>
+    <p class="guarde">Guarde seu eixo — anote ou tire um print. É o seu grupo de discussão das 9h às 11h30.</p>
+    <div class="eixo-box">
+      <p class="eixo" id="final-eixo"></p>
+      <p class="tema-eixo" id="final-tema"></p>
+    </div>
+    <p class="conducao">Condução do eixo: <strong id="final-conducao"></strong></p>
+    <div id="form-inscricao">
+      <label class="campo-form"><span>Nome completo *</span><input type="text" id="ins-nome" autocomplete="name" placeholder="Seu nome completo"></label>
+      <label class="campo-form"><span>Telefone com DDD *</span><input type="tel" id="ins-tel" autocomplete="tel" placeholder="Ex.: 87 99999-9999"></label>
+      <label class="campo-form"><span>E-mail (opcional)</span><input type="email" id="ins-email" autocomplete="email" placeholder="Se desejar informar"></label>
+      <label class="campo-form"><span>Representação (entidade / segmento) *</span><input type="text" id="ins-repr" placeholder="Ex.: Associação de moradores, SMS, usuário do SUS"></label>
+      <label class="campo-check"><input type="checkbox" id="ins-concordo"><span>Confirmo minha presença e concordo com os termos do Regimento Interno da Conferência</span></label>
+      <p class="erro-form" id="ins-erro" hidden></p>
+      <button type="button" class="btn-enviar" id="btn-enviar-inscricao">Fazer inscrição e confirmar presença</button>
+      <p class="aviso-form">Ao enviar, sua presença da manhã fica confirmada automaticamente, com a hora registrada. Inscrições no local até às 12h.</p>
+    </div>
+    <div class="confirmado" id="ins-confirmado" hidden>
+      <p class="ok-grande">✓ Inscrição feita — presença confirmada</p>
+      <p class="hora-reg" id="ins-hora-reg"></p>
+      <p class="hora-reg"><strong>Não esqueça: seu grupo é o <span id="ins-eixo-final"></span></strong> (9h–11h30).</p>
+    </div>
+    <button type="button" class="btn-voltar-inicio" data-voltar-inicio>Voltar ao início</button>
+  </section>
+
+  <footer>
+    <h2>Programação do dia</h2>
+    <ul class="prog">
+      <li><span class="hora">7h–8h</span><span>Credenciamento</span></li>
+      <li><span class="hora">8h</span><span>Abertura</span></li>
+      <li><span class="hora">9h–11h30</span><span>Grupos por eixo</span></li>
+      <li><span class="hora">12h–13h</span><span>Almoço</span></li>
+      <li><span class="hora">13h–14h</span><span>Plenária</span></li>
+      <li><span class="hora">14h–14h30</span><span>Eleição de delegados</span></li>
+      <li><span class="hora">15h</span><span>Encerramento</span></li>
+    </ul>
+    <p class="agua">💧 Beba água ao longo do dia — previsão de 34°C.</p>
+    <p class="rodape">Etapa Municipal da 11ª Conferência Estadual de Saúde · Triunfo/PE</p>
+  </footer>
+
+</main>
+
+<script>
+var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdXkFfD3Q875fWw93iyvhFgxdM5t-6oLE_OzToxkM22lmEl3Q/viewform";
+
+var EIXOS = {
+  "EIXO I": {
+    tema: "Democracia, saúde e participação social como direito inalienável",
+    conducao: "Rozeni Moraes Santos e Maria Solange da Silva Santos",
+    form: "EIXO I — Democracia, saúde e participação social"
+  },
+  "EIXO II": {
+    tema: "Financiamento adequado e suficiente para o SUS, com justiça tributária, sustentabilidade e transparência",
+    conducao: "Jacinta Gomes da Silva e José Herculano Braz de Souza Júnior",
+    form: "EIXO II — Financiamento adequado e suficiente para o SUS"
+  },
+  "EIXO III": {
+    tema: "Desafios do SUS em defesa da vida, da saúde e da terra: emergências climáticas e justiça socioambiental",
+    conducao: "Edna Nairan Alves dos Santos e Silvana Maria de Lima",
+    form: "EIXO III — Desafios do SUS em defesa da vida, da saúde e da terra"
+  },
+  "EIXO IV": {
+    tema: "Modelo de atenção e gestão, territórios integrados, cuidado integral e interculturalidade",
+    conducao: "Ivaneide Florentino dos Santos e Maria de Lourdes de Souza",
+    form: "EIXO IV — Modelo de atenção e gestão, territórios integrados"
+  }
+};
+
+var INSCRITOS = [
+["Ádrian Júlio Nunes de Siqueira","EIXO I"],
+["Adriana de Morais Santos","EIXO III"],
+["Adriana Gomes de Souza","EIXO I"],
+["Adriana Gonzaga de Sousa Lima","EIXO II"],
+["Adricia Tenório Diniz","EIXO I"],
+["Alda Maria Nunes de Siqueira","EIXO I"],
+["Ana Paula Ferreira de Lima","EIXO II"],
+["Anataine Carmelita Bianca Bezerra dos Santos","EIXO II"],
+["Andreza Jayane Nunes de Siqueira","EIXO III"],
+["Aniely Padua dos Santos","EIXO IV"],
+["Ayane Laís Bezerra do Nascimento","EIXO I"],
+["Bruna Patrícia Paulino da Silva","EIXO IV"],
+["Carlindo Pereira Lima Júnior","EIXO IV"],
+["Carlos Eduardo Da Silva Pádua","EIXO I"],
+["Celina Karla Gomes Ribeiro","EIXO IV"],
+["Cicera Kauysa Siqueira Santos","EIXO IV"],
+["Cybele Florentino Diniz","EIXO II"],
+["Darticlea dos Santos mandu","EIXO I"],
+["Deixe Fonseca Sales Lins","EIXO I"],
+["Djaci Marques de Souza","EIXO IV"],
+["Djenyffer Vitória Santos Rodrigues","EIXO IV"],
+["Edjanleila Jéssica do Nascimento Siqueira","EIXO I"],
+["Edna Nairan Alves dos Santos","EIXO III"],
+["Edneide Maria de Souza","EIXO III"],
+["Elaine Alves Diniz","EIXO I"],
+["Elayne Ferreira de Lima Silva","EIXO I"],
+["Ellen kesse Furtado de Oliveira","EIXO I"],
+["Emilly Ingrid Pereira dos Santos","EIXO I"],
+["Erikson Murilo dos Santos","EIXO II"],
+["Estérfane Bento da Cruz","EIXO III"],
+["Eveline Fernandes de Souza","EIXO II"],
+["Evellyn Cauany Ramos Salvador","EIXO I"],
+["Everaldo Martins da Silva Junior","EIXO II"],
+["Fabiana de Pádua Silva","EIXO I"],
+["FÁBIO HERCULANO ANTAS FLORENTINO","EIXO IV"],
+["Flávia Araujo Santos","EIXO IV"],
+["Flávia Cauany Gomes Barbosa","EIXO III"],
+["Francisca Alves da Silva","EIXO III"],
+["Francisca Alves da Silva","EIXO II"],
+["Francisca Aynara de Sousa Moura","EIXO III"],
+["Gabrielly Vitória Gusmão de Andrade","EIXO III"],
+["Geano Martins da Silva","EIXO II"],
+["Gilton Bezerra de Vasconcelos","EIXO I"],
+["Gislaine Dayana Pereira de Souza","EIXO II"],
+["Givaldo belarmino de Santana","EIXO III"],
+["Hércules Gomes de Siqueira","EIXO IV"],
+["Hortência Inácio Fernandes","EIXO I"],
+["Ilma Elias dos Santos","EIXO IV"],
+["Ivaneide Florentino dos Santos","EIXO IV"],
+["Jacinta Gomes da Silva","EIXO II"],
+["Jaine da Silva Medeiros","EIXO II"],
+["Jane Cleide Lima Custódio","EIXO III"],
+["João Victo Gomes Monteiro","EIXO I"],
+["João Victor Zenaide Vieira Jurubeba Almeida","EIXO IV"],
+["Joel Cipriano","EIXO II"],
+["José Romário de Souza Silva","EIXO IV"],
+["Josicléia Neuza da Silva","EIXO IV"],
+["Joyce Bruna da Silva","EIXO III"],
+["Juliana Alves da Silva","EIXO I"],
+["JULIANA MAISA BRAZ DE SOUZA","EIXO III"],
+["Julle Anny de Souza Pádua","EIXO II"],
+["Kelly Leilane Pedrosa da Cruz","EIXO II"],
+["Laryssa Tenório Diniz","EIXO II"],
+["Leydjane da Silva Lima","EIXO II"],
+["Lindaiane de Melo Silva","EIXO I"],
+["Lívia Denise de Almeida Santos","EIXO I"],
+["Luan Marques Dos Santos","EIXO III"],
+["Luciane Bezerra de Lima","EIXO I"],
+["Luísa Gabriela da Silva","EIXO IV"],
+["Macielma Gomes Cardoso","EIXO II"],
+["Márcia Valéria Maia de Araújo","EIXO IV"],
+["Marcos renan Gonçalves Silva","EIXO II"],
+["Maria Betânia do Nascimento Soares","EIXO III"],
+["Maria das Dores Ferreira de lima","EIXO III"],
+["Maria de Fátima lima","EIXO IV"],
+["Maria Edivaneide de Melo","EIXO III"],
+["Maria Fernanda Mikaely Ferreira da Cruz","EIXO IV"],
+["Maria iris Gomes dos Santos","EIXO IV"],
+["Maria Iveline Magalhães Carvalho","EIXO III"],
+["Maria Solange da Silva santos","EIXO I"],
+["Maria Solange ferraz","EIXO I"],
+["Maria Suzilene Nunes de Lima","EIXO III"],
+["Marina Cristiane Florentino da Fonseca","EIXO IV"],
+["Mayara Denise Cardoso estima","EIXO III"],
+["Micaely Bezerra da Silva","EIXO IV"],
+["Michely Pereira Nunes","EIXO II"],
+["Natália Alves Sergio","EIXO II"],
+["Pablo Ruan Alves da Silva","EIXO II"],
+["Patrícia Isabel Frutuoso","EIXO I"],
+["Pedro Luiz da Veiga Gonzales","EIXO II"],
+["Pedro Pereira de Lima","EIXO II"],
+["Priscila Tatiane Freires Diniz","EIXO I"],
+["Rayssa Regina Ramos Campos","EIXO III"],
+["Regina Celes Gomes de Lima","EIXO I"],
+["Rejane Bezerra do Nascimento","EIXO III"],
+["Rejane Florentino Pessôa","EIXO IV"],
+["Risonete eufrausino da Silva","EIXO IV"],
+["Rita de kassia de Medeiros ferreira","EIXO III"],
+["Robéria Alves dos Santos","EIXO IV"],
+["Romério Pereira Lima","EIXO III"],
+["Rosania Pereira Marques","EIXO II"],
+["Rosely Barbosa Batista Rodrigues","EIXO IV"],
+["Sara Raquel da Costa","EIXO II"],
+["Silvana Maria de Lima","EIXO III"],
+["Tatiane Maria de Mariz de Florentino","EIXO II"],
+["Terezinha Lopes Diniz","EIXO III"],
+["Valéria Amaral Araújo","EIXO III"],
+["Vanessa Rodrigues","EIXO IV"]
+];
+
+function normalizar(s){
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+}
+INSCRITOS.forEach(function(p){ p.push(normalizar(p[0])); });
+
+var input = document.getElementById("nome");
+var limpar = document.getElementById("limpar");
+var resultados = document.getElementById("resultados");
+var cartao = document.getElementById("cartao");
+
+function linkForm(nome, eixo){
+  return FORM + "?usp=pp_url"
+    + "&entry.900477217=" + encodeURIComponent(nome)
+    + "&entry.2075890075=" + encodeURIComponent(EIXOS[eixo].form);
+}
+
+var FORM_RESP = "https://docs.google.com/forms/d/e/1FAIpQLSdXkFfD3Q875fWw93iyvhFgxdM5t-6oLE_OzToxkM22lmEl3Q/formResponse";
+var FORM_LOCAL_RESP = "https://docs.google.com/forms/d/e/1FAIpQLSdegNNnI6NVx4SAeI1XI3iQbCMrmfmOepyEtFbDFocTqx6GqQ/formResponse";
+var participanteAtual = null;
+var presencaEnviada = {};
+
+function agoraFortaleza(){
+  var f = new Intl.DateTimeFormat("pt-BR", {timeZone:"America/Fortaleza", hour:"2-digit", minute:"2-digit", hour12:false});
+  var partes = {};
+  f.formatToParts(new Date()).forEach(function(x){ partes[x.type] = x.value; });
+  return {hora: parseInt(partes.hour, 10), texto: partes.hour + ":" + partes.minute};
+}
+function periodoAtual(){ return agoraFortaleza().hora < 12 ? "MANHÃ" : "TARDE"; }
+
+function enviarForm(url, dados){
+  var fd = new FormData();
+  Object.keys(dados).forEach(function(k){ fd.append(k, dados[k]); });
+  return fetch(url, {method:"POST", mode:"no-cors", body: fd});
+}
+
+function selecionar(p){
+  participanteAtual = p;
+  document.getElementById("c-nome").textContent = p[0];
+  document.getElementById("c-eixo").textContent = p[1];
+  document.getElementById("c-tema").textContent = EIXOS[p[1]].tema;
+  document.getElementById("c-conducao").textContent = EIXOS[p[1]].conducao;
+  var chave = p[0] + "|" + periodoAtual();
+  var btn = document.getElementById("btn-confirmar");
+  document.getElementById("aviso-fallback").hidden = true;
+  if (presencaEnviada[chave]){
+    btn.hidden = true;
+    document.getElementById("confirmar-txt").hidden = true;
+    document.getElementById("confirmado").hidden = false;
+    document.getElementById("hora-reg").textContent = "Presença da " + periodoAtual().toLowerCase() + " já registrada neste aparelho.";
+  } else {
+    btn.hidden = false;
+    btn.disabled = false;
+    btn.firstChild.textContent = "Confirmar presença — " + periodoAtual() + " ";
+    document.getElementById("confirmar-txt").hidden = false;
+    document.getElementById("confirmado").hidden = true;
+  }
+  resultados.innerHTML = "";
+  cartao.classList.add("aberto");
+  cartao.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+document.getElementById("btn-confirmar").addEventListener("click", function(){
+  if (!participanteAtual) return;
+  var btn = this;
+  btn.disabled = true;
+  btn.firstChild.textContent = "Registrando... ";
+  var p = participanteAtual;
+  var dados = {};
+  dados["entry.900477217"] = p[0];
+  dados["entry.2075890075"] = EIXOS[p[1]].form;
+  dados["entry.792535097"] = "Confirmo minha presença neste período";
+  enviarForm(FORM_RESP, dados).then(function(){
+    var ag = agoraFortaleza();
+    presencaEnviada[p[0] + "|" + periodoAtual()] = true;
+    btn.hidden = true;
+    document.getElementById("confirmar-txt").hidden = true;
+    document.getElementById("confirmado").hidden = false;
+    document.getElementById("hora-reg").textContent = "Registrada às " + ag.texto + " — presença da " + periodoAtual().toLowerCase() + ". Guarde seu eixo: " + p[1] + ".";
+  }).catch(function(){
+    btn.disabled = false;
+    btn.firstChild.textContent = "Confirmar presença — " + periodoAtual() + " ";
+    document.getElementById("link-fallback").href = linkForm(p[0], p[1]);
+    document.getElementById("aviso-fallback").hidden = false;
+  });
+});
+
+function buscar(){
+  var q = normalizar(input.value);
+  limpar.style.display = input.value ? "block" : "none";
+  cartao.classList.remove("aberto");
+  if (q.length < 3){ resultados.innerHTML = ""; return; }
+
+  var termos = q.split(" ");
+  var achados = INSCRITOS.filter(function(p){
+    return termos.every(function(t){ return p[2].indexOf(t) !== -1; });
+  });
+  achados.sort(function(a,b){
+    var ai = a[2].indexOf(q) === 0 ? 0 : 1;
+    var bi = b[2].indexOf(q) === 0 ? 0 : 1;
+    return ai - bi || a[0].localeCompare(b[0], "pt-BR");
+  });
+  achados = achados.slice(0, 8);
+
+  if (!achados.length){
+    resultados.innerHTML = '<p class="nenhum">Nenhum nome encontrado com essa grafia. Confira as letras ou procure a mesa de credenciamento na entrada.</p>';
+    return;
+  }
+
+  var nomes = {};
+  var duplicado = achados.some(function(p){
+    if (nomes[p[2]]) return true;
+    nomes[p[2]] = true;
+    return false;
+  });
+
+  var ul = document.createElement("ul");
+  ul.className = "sugestoes";
+  achados.forEach(function(p){
+    var li = document.createElement("li");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    var nome = document.createElement("span");
+    nome.className = "nome";
+    nome.textContent = p[0];
+    var chip = document.createElement("span");
+    chip.className = "chip";
+    chip.textContent = p[1];
+    btn.appendChild(nome);
+    btn.appendChild(chip);
+    btn.addEventListener("click", function(){ selecionar(p); });
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  resultados.innerHTML = "";
+  resultados.appendChild(ul);
+
+  if (duplicado){
+    var aviso = document.createElement("p");
+    aviso.className = "aviso-dup";
+    aviso.textContent = "Se o seu nome aparecer duas vezes, confira com a mesa de credenciamento qual é o seu eixo.";
+    resultados.appendChild(aviso);
+  }
+}
+
+input.addEventListener("input", buscar);
+limpar.addEventListener("click", function(){
+  input.value = "";
+  buscar();
+  input.focus();
+});
+document.getElementById("trocar").addEventListener("click", function(){
+  cartao.classList.remove("aberto");
+  input.value = "";
+  buscar();
+  input.focus();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+/* ---- Fluxo novo: pergunta inicial + inscrição no local ---- */
+var FORM_LOCAL = "https://docs.google.com/forms/d/e/1FAIpQLSdegNNnI6NVx4SAeI1XI3iQbCMrmfmOepyEtFbDFocTqx6GqQ/viewform?usp=pp_url";
+var CHAVES_EIXO = ["EIXO I", "EIXO II", "EIXO III", "EIXO IV"];
+
+var telaInicial = document.getElementById("tela-inicial");
+var fluxoSim = document.getElementById("fluxo-sim");
+var fluxoNao = document.getElementById("fluxo-nao");
+var telaFinal = document.getElementById("tela-final");
+
+function mostrarTela(qual){
+  telaInicial.hidden = qual !== "inicial";
+  fluxoSim.hidden = qual !== "sim";
+  fluxoNao.hidden = qual !== "nao";
+  telaFinal.hidden = qual !== "final";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+var eixoSorteado = null;
+
+function linkInscricao(numeroEixo){
+  return FORM_LOCAL
+    + "&entry.776381627=" + encodeURIComponent("Eixo " + numeroEixo);
+}
+
+document.getElementById("btn-enviar-inscricao").addEventListener("click", function(){
+  var nome = document.getElementById("ins-nome").value.trim();
+  var tel = document.getElementById("ins-tel").value.trim();
+  var email = document.getElementById("ins-email").value.trim();
+  var repr = document.getElementById("ins-repr").value.trim();
+  var concordo = document.getElementById("ins-concordo").checked;
+  var erro = document.getElementById("ins-erro");
+  function falhar(msg){ erro.textContent = msg; erro.hidden = false; }
+  erro.hidden = true;
+  if (nome.split(/\s+/).length < 2) return falhar("Informe seu nome completo (nome e sobrenome).");
+  if (tel.replace(/\D/g, "").length < 10) return falhar("Informe o telefone com DDD.");
+  if (!repr) return falhar("Informe sua representação (entidade ou segmento).");
+  if (!concordo) return falhar("Marque a confirmação de presença e concordância com o Regimento.");
+  var btn = this;
+  btn.disabled = true;
+  btn.textContent = "Enviando...";
+  var dados = {};
+  dados["entry.1279592906"] = nome;
+  dados["entry.1569714769"] = tel;
+  if (email) dados["entry.580706209"] = email;
+  dados["entry.1731300594"] = repr;
+  dados["entry.776381627"] = "Eixo " + eixoSorteado;
+  dados["entry.171712493"] = "Confirmo minha presença e concordo com os termos do Regimento Interno da Conferência";
+  enviarForm(FORM_LOCAL_RESP, dados).then(function(){
+    var ag = agoraFortaleza();
+    document.getElementById("form-inscricao").hidden = true;
+    document.getElementById("ins-confirmado").hidden = false;
+    document.getElementById("ins-hora-reg").textContent = "Registrada às " + ag.texto + " — presença da manhã confirmada.";
+    document.getElementById("ins-eixo-final").textContent = "EIXO " + eixoSorteado;
+  }).catch(function(){
+    btn.disabled = false;
+    btn.textContent = "Fazer inscrição e confirmar presença";
+    falhar("Sem conexão no momento. Confira a internet e tente de novo, ou procure a mesa de credenciamento.");
+  });
+});
+
+function mostrarEixoSorteado(){
+  var eixo = EIXOS[CHAVES_EIXO[eixoSorteado - 1]];
+  document.getElementById("final-eixo").textContent = "SEU EIXO: EIXO " + eixoSorteado;
+  document.getElementById("final-tema").textContent = eixo.tema;
+  document.getElementById("final-conducao").textContent = eixo.conducao;
+  mostrarTela("final");
+}
+
+function abrirInscricaoLocal(){
+  if (eixoSorteado){
+    mostrarEixoSorteado();
+    return;
+  }
+  mostrarTela("nao");
+  document.getElementById("btn-sortear").focus();
+}
+
+document.getElementById("btn-ja-inscrito").addEventListener("click", function(){
+  mostrarTela("sim");
+  input.focus();
+});
+function aplicarHorario(){
+  var tarde = agoraFortaleza().hora >= 12;
+  var btnNao = document.getElementById("btn-quero-inscrever");
+  if (tarde){
+    btnNao.hidden = true;
+    if (!document.getElementById("aviso-12h")){
+      var av = document.createElement("p");
+      av.className = "aviso-12h";
+      av.id = "aviso-12h";
+      av.textContent = "Inscrições no local encerradas às 12h. À tarde, esta página serve apenas para confirmar presença. Se você não se inscreveu, procure a mesa de credenciamento.";
+      btnNao.parentNode.appendChild(av);
+    }
+  }
+}
+aplicarHorario();
+setInterval(aplicarHorario, 60000);
+document.getElementById("btn-quero-inscrever").addEventListener("click", abrirInscricaoLocal);
+document.getElementById("btn-local-busca").addEventListener("click", abrirInscricaoLocal);
+document.getElementById("link-ja-inscrito").addEventListener("click", function(){
+  mostrarTela("sim");
+  input.focus();
+});
+document.getElementById("btn-sortear").addEventListener("click", function(){
+  if (!eixoSorteado){
+    eixoSorteado = Math.floor(Math.random() * 4) + 1;
+  }
+  mostrarEixoSorteado();
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-voltar-inicio]"), function(b){
+  b.addEventListener("click", function(){ mostrarTela("inicial"); });
+});
+</script>
+</body>
+</html>
