@@ -1,9 +1,14 @@
-
 (function(){
-  var btn=document.querySelector('.menu-btn'),nav=document.querySelector('nav.main');
-  if(btn&&nav){btn.addEventListener('click',function(){nav.classList.toggle('open');});}
   var y=document.getElementById('ano'); if(y){y.textContent=new Date().getFullYear();}
-  // Filtro de matérias
+  var btn=document.getElementById('menu-btn'), nav=document.getElementById('main-nav');
+  if(btn&&nav){
+    btn.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open?'true':'false');
+    });
+    nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+  }
   var fb=document.querySelectorAll('.filters button');
   if(fb.length){
     fb.forEach(function(b){b.addEventListener('click',function(){
@@ -14,16 +19,16 @@
       });
     });});
   }
-  // Formulário de contato (site estático)
-  // CONFIGURAÇÃO: crie uma conta gratuita em formspree.io, crie um formulário e
-  // substitua SEU_ID abaixo pelo ID recebido. Enquanto isso, o formulário copia
-  // a mensagem e orienta o envio pelo Instagram.
+  // Formulario (site estatico). CONFIGURACAO: crie o formulario em formspree.io e
+  // substitua SEU_ID pelo ID recebido. Enquanto isso, o formulario copia a
+  // mensagem e orienta o envio pelo Instagram (promessa honesta no botao).
   var FORMSPREE_ID='SEU_ID';
   var form=document.getElementById('form-contato');
   if(form){
     form.addEventListener('submit',function(ev){
       ev.preventDefault();
-      var dados={nome:form.nome.value.trim(),contato:form.contato.value.trim(),assunto:form.assunto.value,mensagem:form.mensagem.value.trim()};
+      var el=function(n){return form.elements.namedItem(n);};
+      var dados={nome:el('nome').value.trim(),contato:el('contato').value.trim(),assunto:el('assunto').value,mensagem:el('mensagem').value.trim()};
       var status=document.getElementById('form-status');
       if(!dados.nome||!dados.contato||!dados.mensagem){status.textContent='Preencha nome, contato e mensagem para continuar.';return;}
       var texto='Nome: '+dados.nome+'\nContato: '+dados.contato+'\nAssunto: '+dados.assunto+'\nMensagem: '+dados.mensagem;
@@ -38,31 +43,4 @@
       }
     });
   }
-})();
-
-// Menu lateral verde: abre/fecha, some após escolher uma opção, fecha com Esc/backdrop
-(function () {
-  var body = document.body;
-  var fab = document.getElementById('abrir-menu');
-  var fechar = document.getElementById('fechar-menu');
-  var backdrop = document.getElementById('menu-backdrop');
-  var mq = window.matchMedia('(max-width: 900px)');
-  function lembrarOculto(v) { try { sessionStorage.setItem('ap-menu-oculto', v ? '1' : '0'); } catch (e) {} }
-  if (fab) fab.addEventListener('click', function () {
-    if (mq.matches) { body.classList.add('menu-aberto'); }
-    else { body.classList.remove('menu-oculto'); lembrarOculto(false); }
-  });
-  if (fechar) fechar.addEventListener('click', function () {
-    if (mq.matches) { body.classList.remove('menu-aberto'); }
-    else { body.classList.add('menu-oculto'); lembrarOculto(true); }
-  });
-  if (backdrop) backdrop.addEventListener('click', function () { body.classList.remove('menu-aberto'); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') body.classList.remove('menu-aberto'); });
-  document.querySelectorAll('.side-nav a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      // o menu some após abrir uma das opções
-      body.classList.remove('menu-aberto');
-      if (!mq.matches) { lembrarOculto(true); }
-    });
-  });
 })();
