@@ -2,124 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Credenciados — Etapa Municipal da 11ª CES · Triunfo/PE</title>
-<style>
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f4f6f8;color:#17202a}
-header{background:#0d47a1;color:#fff;padding:20px 16px}
-header h1{margin:0 0 4px;font-size:1.35rem}
-header p{margin:0;opacity:.92}
-.wrap{max-width:880px;margin:0 auto;padding:16px}
-.resumo{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.card{background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 1px 4px rgba(0,0,0,.08);flex:1;min-width:130px;text-align:center}
-.card b{display:block;font-size:1.6rem;color:#0d47a1}
-input[type=search]{width:100%;padding:14px;font:inherit;border:2px solid #90a4ae;border-radius:10px;box-sizing:border-box;margin:8px 0 14px}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #eceff1;font-size:.98rem}
-th{background:#eceff1}
-tr.eixo-head td{background:#e3f2fd;font-weight:800;color:#0d47a1}
-tr.eixo-head small{font-weight:400;color:#37474f}
-.atualizado{color:#455a64;font-size:.92rem}
-footer{color:#607d8b;font-size:.88rem;padding:18px 0 30px;text-align:center}
-#btn-atualizar{width:100%;padding:16px;font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:12px;background:#146c2e;color:#fff;cursor:pointer;margin:6px 0 4px}
-#btn-atualizar:disabled{opacity:.6}
-#msg-atualizar{text-align:center;font-weight:700;color:#146c2e}
-</style>
+<meta http-equiv="refresh" content="0; url=https://giltonvasconcelos.github.io/conferencia-saude-triunfo/credenciados.html">
+<link rel="canonical" href="https://giltonvasconcelos.github.io/conferencia-saude-triunfo/credenciados.html">
+<title>Página movida — 11ª Conferência Estadual de Saúde · Triunfo</title>
+<script>location.replace("https://giltonvasconcelos.github.io/conferencia-saude-triunfo/credenciados.html");</script>
 </head>
 <body>
-<header>
-<h1>Credenciados — Etapa Municipal da 11ª CES</h1>
-<p>Triunfo/PE · 17 de dezembro de 2026 · Stella Maris</p>
-</header>
-<main class="wrap">
-<p class="atualizado">Lista atualizada às <strong id="hora-atualizacao">…</strong>. Cada pessoa aparece uma única vez, com seu eixo e os horários de presença da manhã e da tarde.</p>
-<button type="button" id="btn-atualizar">↻ Atualizar lista agora</button>
-<p class="atualizado" id="msg-atualizar" hidden>Atualização solicitada ✓ — a lista nova aparece em cerca de 1 minuto. Esta página recarrega sozinha.</p>
-<div class="resumo">
-<div class="card"><b id="total">…</b>credenciados</div>
-<div class="card"><b id="total-manha">…</b>presença — manhã</div>
-<div class="card"><b id="total-tarde">…</b>presença — tarde</div>
-<div class="card"><b id="por-eixo">…</b>Eixos I · II · III · IV</div>
-</div>
-<input type="search" id="busca" placeholder="Buscar seu nome..." aria-label="Buscar seu nome">
-<table>
-<thead><tr><th>Nome</th><th>Eixo</th><th>Manhã</th><th>Tarde</th></tr></thead>
-<tbody id="corpo"><tr><td colspan="4">Carregando a lista…</td></tr></tbody>
-</table>
-<footer>Conselho Municipal de Saúde de Triunfo · Etapa Municipal da 11ª Conferência Estadual de Saúde</footer>
-</main>
-<script>
-var TEMAS={
-"EIXO I":"Democracia, saúde e participação social como direito inalienável",
-"EIXO II":"Financiamento adequado e suficiente para o SUS, com justiça tributária, sustentabilidade e transparência",
-"EIXO III":"Desafios do SUS em defesa da vida, da saúde e da terra: emergências climáticas e justiça socioambiental",
-"EIXO IV":"Modelo de atenção e gestão, territórios integrados, cuidado integral e interculturalidade"};
-var FILE_ID="1fzzwQj7fg9rINbjX5HNGUezW7hZ4S9QX";
-var URLS=[
-"credenciados.json",
-"https://drive.usercontent.google.com/download?id="+FILE_ID+"&export=download&authuser=0",
-"https://drive.google.com/uc?export=download&id="+FILE_ID
-];
-function norm(s){return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
-function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function render(d){
-  document.getElementById("hora-atualizacao").textContent=d.atualizado||"—";
-  document.getElementById("total").textContent=d.total;
-  document.getElementById("total-manha").textContent=d.manha;
-  document.getElementById("total-tarde").textContent=d.tarde;
-  var cont={"EIXO I":0,"EIXO II":0,"EIXO III":0,"EIXO IV":0};
-  d.pessoas.forEach(function(p){if(cont[p.eixo]!==undefined)cont[p.eixo]++;});
-  document.getElementById("por-eixo").textContent=cont["EIXO I"]+" · "+cont["EIXO II"]+" · "+cont["EIXO III"]+" · "+cont["EIXO IV"];
-  var html="",atual=null;
-  d.pessoas.forEach(function(p){
-    if(p.eixo!==atual){
-      atual=p.eixo;
-      html+='<tr class="eixo-head"><td colspan="4">'+esc(atual||"Eixo a definir")+' <small>— '+esc(TEMAS[atual]||"")+' · '+(cont[atual]||0)+' credenciado(s)</small></td></tr>';
-    }
-    html+="<tr><td>"+esc(p.nome)+"</td><td>"+esc(p.eixo||"—")+"</td><td>"+esc(p.manha||"—")+"</td><td>"+esc(p.tarde||"—")+"</td></tr>";
-  });
-  document.getElementById("corpo").innerHTML=html||'<tr><td colspan="4">Nenhum credenciamento registrado ainda.</td></tr>';
-  filtrar();
-}
-function carregar(i){
-  if(i>=URLS.length){
-    document.getElementById("corpo").innerHTML='<tr><td colspan="4">Não foi possível carregar a lista agora. Recarregue a página em instantes.</td></tr>';
-    return;
-  }
-  fetch(URLS[i]+"&t="+Date.now()).then(function(r){
-    if(!r.ok)throw new Error("http "+r.status);
-    return r.json();
-  }).then(render).catch(function(){carregar(i+1);});
-}
-var busca=document.getElementById("busca");
-function filtrar(){
-  var q=norm(busca.value.trim());
-  document.querySelectorAll("#corpo tr").forEach(function(tr){
-    if(tr.classList.contains("eixo-head")){tr.style.display=q?"none":"";return;}
-    tr.style.display=(!q||norm(tr.textContent).indexOf(q)!==-1)?"":"none";
-  });
-}
-busca.addEventListener("input",filtrar);
-document.getElementById("btn-atualizar").addEventListener("click",function(){
-  var btn=this;
-  btn.disabled=true;
-  btn.textContent="Solicitando atualização...";
-  var fd=new FormData();
-  fd.append("entry.953132906","atualizar");
-  fetch("https://docs.google.com/forms/d/e/1FAIpQLScecbeKBTRgoMFdmB0AdWyWYU3WxFfqyINOO6fx0W6X4_gb6g/formResponse",{method:"POST",mode:"no-cors",body:fd}).then(function(){
-    btn.textContent="✓ Atualização solicitada";
-    document.getElementById("msg-atualizar").hidden=false;
-    setTimeout(function(){carregar(0);btn.disabled=false;btn.textContent="↻ Atualizar lista agora";},75000);
-  }).catch(function(){
-    btn.disabled=false;
-    btn.textContent="↻ Atualizar lista agora";
-    var m=document.getElementById("msg-atualizar");
-    m.hidden=false;m.style.color="#b00020";
-    m.textContent="Sem conexão no momento. Confira a internet e tente de novo.";
-  });
-});
-carregar(0);
-setInterval(function(){carregar(0);},60000);
-</script>
+<p>Esta página mudou de endereço. <a href="https://giltonvasconcelos.github.io/conferencia-saude-triunfo/credenciados.html">Clique aqui para continuar</a>.</p>
 </body>
 </html>
