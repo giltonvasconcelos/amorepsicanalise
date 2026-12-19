@@ -36,7 +36,7 @@
       dados.subject='[Amor e Psicanálise] '+dados.assunto+' — '+dados.nome;
       dados.pagina=window.location.pathname;
       if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.contato)){dados.email=dados.contato;}
-      if(FORMSPREE_ID!=='xaejdzpy'){
+      if(FORMSPREE_ID!=='__FORMSPREE_ID__') {
         status.textContent='Enviando...';
         if(btnEnviar){btnEnviar.disabled=true;}
         fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(dados)})
