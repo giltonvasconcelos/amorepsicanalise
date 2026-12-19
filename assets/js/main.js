@@ -19,10 +19,9 @@
       });
     });});
   }
-  // Formulario (site estatico). CONFIGURACAO: crie o formulario em formspree.io e
-  // substitua SEU_ID pelo ID recebido. Enquanto isso, o formulario copia a
-  // mensagem e orienta o envio pelo Instagram (promessa honesta no botao).
-  var FORMSPREE_ID='SEU_ID';
+  // Formulario (site estatico) com envio direto pela Formspree.
+  // O ID abaixo e substituido pelo script aplicar-id.sh apos a criacao do formulario.
+  var FORMSPREE_ID='xaejdzpy';
   var form=document.getElementById('form-contato');
   if(form){
     form.addEventListener('submit',function(ev){
@@ -30,16 +29,24 @@
       var el=function(n){return form.elements.namedItem(n);};
       var dados={nome:el('nome').value.trim(),contato:el('contato').value.trim(),assunto:el('assunto').value,mensagem:el('mensagem').value.trim()};
       var status=document.getElementById('form-status');
+      var btnEnviar=form.querySelector('button[type="submit"]');
       if(!dados.nome||!dados.contato||!dados.mensagem){status.textContent='Preencha nome, contato e mensagem para continuar.';return;}
-      var texto='Nome: '+dados.nome+'\nContato: '+dados.contato+'\nAssunto: '+dados.assunto+'\nMensagem: '+dados.mensagem;
-      if(FORMSPREE_ID!=='SEU_ID'){
+      // Campos reconhecidos pela Formspree: "email" vira o Reply-To (responder
+      // direto a quem escreveu) e "subject" vira o assunto do e-mail recebido.
+      dados.subject='[Amor e Psicanálise] '+dados.assunto+' — '+dados.nome;
+      dados.pagina=window.location.pathname;
+      if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.contato)){dados.email=dados.contato;}
+      if(FORMSPREE_ID!=='xaejdzpy'){
         status.textContent='Enviando...';
+        if(btnEnviar){btnEnviar.disabled=true;}
         fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(dados)})
         .then(function(r){status.textContent=r.ok?'Mensagem enviada. Obrigado pelo contato — retorno em horário comercial.':'Não foi possível enviar agora. Tente pelo Instagram @gilton__vasconcelos.';if(r.ok)form.reset();})
-        .catch(function(){status.textContent='Não foi possível enviar agora. Tente pelo Instagram @gilton__vasconcelos.';});
+        .catch(function(){status.textContent='Não foi possível enviar agora. Tente pelo Instagram @gilton__vasconcelos.';})
+        .finally(function(){if(btnEnviar){btnEnviar.disabled=false;}});
       }else{
+        var texto='Nome: '+dados.nome+'\nContato: '+dados.contato+'\nAssunto: '+dados.assunto+'\nMensagem: '+dados.mensagem;
         if(navigator.clipboard){navigator.clipboard.writeText(texto);}
-        status.innerHTML='Sua mensagem foi copiada. Envie pelo Instagram <a href="https://www.instagram.com/gilton__vasconcelos/" target="_blank" rel="noopener">@gilton__vasconcelos</a> (cole o texto na conversa). O envio direto por este formulário será ativado em breve.';
+        status.innerHTML='Sua mensagem foi copiada. Envie pelo Instagram <a href="https://www.instagram.com/gilton__vasconcelos/" target="_blank" rel="noopener">@gilton__vasconcelos</a> (cole o texto na conversa).';
       }
     });
   }
