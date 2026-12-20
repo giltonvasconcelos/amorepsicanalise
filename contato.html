@@ -4,34 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contato · Amor e Psicanálise — Gilton Vasconcelos</title>
-<meta name="description" content="Contato com Gilton Vasconcelos: formulário ou Instagram @gilton__vasconcelos para sessão inicial, atendimento online e Projeto Psicanálise Social.">
-<meta property="og:title" content="Contato · Amor e Psicanálise — Gilton Vasconcelos">
-<meta property="og:description" content="Contato com Gilton Vasconcelos: formulário ou Instagram @gilton__vasconcelos para sessão inicial, atendimento online e Projeto Psicanálise Social.">
+<meta name="description" content="Entre em contato com Gilton Vasconcelos: atendimento clínico online, Projeto Psicanálise Social para instituições, convites e dúvidas sobre o conteúdo.">
+<meta property="og:title" content="Contato · Amor e Psicanálise">
+<meta property="og:description" content="Entre em contato com Gilton Vasconcelos: atendimento clínico online, Projeto Psicanálise Social para instituições, convites e dúvidas sobre o conteúdo.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <link rel="canonical" href="https://giltonvasconcelos.github.io/amorepsicanalise/contato.html">
 <meta property="og:url" content="https://giltonvasconcelos.github.io/amorepsicanalise/contato.html">
-<meta property="og:image" content="https://giltonvasconcelos.github.io/amorepsicanalise/assets/img/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Amor e Psicanálise — Gilton Vasconcelos, Terapeuta e Psicanalista">
+<meta property="og:image" content="https://giltonvasconcelos.github.io/amorepsicanalise/assets/img/og-image.svg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%231e4d36'/><text x='50' y='63' font-size='38' text-anchor='middle' fill='white' font-family='Georgia'>GV</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2314243d'/><text x='50' y='63' font-size='38' text-anchor='middle' fill='white' font-family='Georgia'>GV</text></svg>">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="site-header">
-  <div class="header-in">
+<script>try{if(sessionStorage.getItem('ap-menu-oculto')==='1'){document.body.classList.add('menu-oculto');}}catch(e){}</script>
+<aside class="sidebar" id="menu-lateral" aria-label="Menu principal">
+  <div class="side-top">
     <a class="brand" href="index.html" aria-label="Amor e Psicanálise — página inicial">
-      <span class="logo" aria-hidden="true">GV</span>
+      <span class="logo">GV</span>
       <span><b>Amor e Psicanálise</b><small>Gilton Vasconcelos · Terapeuta e Psicanalista</small></span>
     </a>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
-    <nav class="main-nav" id="main-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="sobre.html">Sobre</a><a href="servicos.html">Atendimento</a><a href="conteudo.html">Matérias</a><a href="loja.html">Biblioteca</a><a href="contato.html" class="active" aria-current="page">Contato</a><a class="nav-cta" href="servicos.html#formulario">Sessão inicial</a></nav>
+    <button class="side-close" id="fechar-menu" aria-label="Ocultar menu">×</button>
   </div>
-</header>
-<main id="conteudo">
+  <nav class="side-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="sobre.html">Sobre</a><a href="psicanalise.html">Psicanálise</a><a href="conteudo.html">Matérias</a><a href="redes-sociais.html">Redes sociais</a><a href="projeto-social.html">Projeto social</a><a href="servicos.html">Atendimento</a><a href="loja.html">Biblioteca</a><a href="faq.html">Perguntas frequentes</a><a href="contato.html" class="active">Contato</a></nav>
+  <div class="side-foot">
+    <p><a href="https://www.instagram.com/gilton__vasconcelos/" target="_blank" rel="noopener">Instagram @gilton__vasconcelos</a></p>
+    <p>Em crise? Ligue <strong>188</strong> (CVV, 24h) ou <strong>192</strong> (SAMU).</p>
+  </div>
+</aside>
+<button class="menu-fab" id="abrir-menu" aria-label="Abrir menu"><span class="fab-bars"><i></i><i></i><i></i></span> Menu</button>
+<div class="backdrop" id="menu-backdrop"></div>
+<main>
 
 <section>
   <div class="wrap">
@@ -46,7 +49,6 @@
           <div class="field"><label for="contato">E-mail ou WhatsApp para retorno</label><input id="contato" name="contato" type="text" autocomplete="email" required></div>
           <div class="field"><label for="assunto">Assunto</label>
             <select id="assunto" name="assunto">
-              <option>Sessão inicial gratuita (30 min)</option>
               <option>Atendimento clínico (Espaço do Sentir)</option>
               <option>Projeto Psicanálise Social (instituição)</option>
               <option>Livro e e-books</option>
@@ -55,12 +57,9 @@
             </select></div>
           <div class="field"><label for="mensagem">Sua mensagem</label><textarea id="mensagem" name="mensagem" required placeholder="Conte, em poucas linhas, o que você procura..."></textarea></div>
           <div class="field"><label class="check"><input type="checkbox" required> <span>Autorizo o uso dos meus dados apenas para retorno deste contato, conforme a <a href="privacidade.html">política de privacidade</a> (LGPD).</span></label></div>
-          <div class="form-actions">
-            <button class="btn btn-terra btn-lg" type="submit">Enviar mensagem</button>
-            <a class="btn btn-light btn-lg" href="https://www.instagram.com/gilton__vasconcelos/" target="_blank" rel="noopener">Chamar no Instagram</a>
-          </div>
+          <button class="btn btn-wine" type="submit">Enviar mensagem</button>
+<p class="small">Ao enviar, você concorda com o uso dos seus dados apenas para retorno do contato, conforme a <a href="privacidade.html">Política de Privacidade</a>. Não envie relatos clínicos pelo formulário.</p>
           <p id="form-status" class="small" role="status" style="margin-top:12px"></p>
-          <p class="small">Ao enviar, sua mensagem chega direto ao meu e-mail. Retorno em horário comercial, com discrição.</p>
         </form>
       </div>
       <div>
@@ -78,12 +77,13 @@
         </div>
         <div class="card" style="margin-top:18px">
           <h3>Antes de escrever</h3>
-          <p>Veja como funciona o <a href="servicos.html">atendimento clínico</a>, conheça a <a href="servicos.html#clinica-social">Clínica Social</a> ou leia as <a href="conteudo.html">matérias</a>. Muitas dúvidas já estão respondidas por lá.</p>
+          <p>Veja como funciona o <a href="servicos.html">atendimento clínico</a>, conheça o <a href="projeto-social.html">Projeto Psicanálise Social</a> ou leia as <a href="conteudo.html">matérias</a>. Muitas dúvidas já estão respondidas por lá.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
+
 </main>
 <footer class="site">
   <div class="wrap">
@@ -95,15 +95,11 @@
       </div>
       <div>
         <h3>Navegação</h3>
-        <p><a href="index.html">Início</a><br><a href="sobre.html">Sobre</a><br><a href="servicos.html">Atendimento</a><br><a href="conteudo.html">Matérias</a><br><a href="loja.html">Biblioteca</a><br><a href="contato.html">Contato</a></p>
-      </div>
-      <div>
-        <h3>Conteúdo</h3>
-        <p><a href="sobre.html#psicanalise">O que é psicanálise</a><br><a href="redes-sociais.html">Podcast e redes sociais</a><br><a href="projeto-social.html">Clínica Social — projeto completo</a><br><a href="faq.html">Perguntas frequentes</a></p>
+        <p><a href="psicanalise.html">O que é psicanálise</a><br><a href="conteudo.html">Matérias</a><br><a href="servicos.html">Atendimento clínico</a><br><a href="projeto-social.html">Projeto Psicanálise Social</a><br><a href="loja.html">Biblioteca e loja</a></p>
       </div>
       <div>
         <h3>Contato e redes</h3>
-        <p><a href="https://www.instagram.com/gilton__vasconcelos/" target="_blank" rel="noopener">Instagram @gilton__vasconcelos</a><br><a href="https://www.threads.net/@gilton__vasconcelos" target="_blank" rel="noopener">Threads @gilton__vasconcelos</a><br><a href="contato.html">Formulário de contato</a><br><a href="privacidade.html">Privacidade (LGPD)</a><br><a href="termos.html">Termos de uso</a></p>
+        <p><a href="https://www.instagram.com/gilton__vasconcelos/" target="_blank" rel="noopener">Instagram @gilton__vasconcelos</a><br><a href="contato.html">Formulário de contato</a><br><a href="faq.html">Perguntas frequentes</a><br><a href="privacidade.html">Privacidade (LGPD)</a><br><a href="termos.html">Termos de uso</a></p>
         <p><strong>Em crise?</strong> Ligue <strong>188</strong> (CVV, gratuito e sigiloso, 24h) ou <strong>192</strong> (SAMU).</p>
       </div>
     </div>
