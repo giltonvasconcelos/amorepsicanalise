@@ -19,11 +19,11 @@
   function banner() { return document.getElementById("ap-install-banner"); }
   function esconder() { var b = banner(); if (b) b.hidden = true; }
   function mostrar() {
-    if (standalone || mostrado || dispensado() || !(deferredPrompt || isIOS)) return;
+    if (standalone || mostrado || dispensado()) return;
     var b = banner(); if (!b) return;
-    if (isIOS && !deferredPrompt) {
+    if (!deferredPrompt) {
       var sub = document.getElementById("ap-install-sub");
-      if (sub) sub.textContent = "Toque em Compartilhar e depois em Adicionar à Tela de Início.";
+      if (sub) sub.textContent = isIOS ? "Toque em Compartilhar e depois em Adicionar à Tela de Início." : "Toque no menu do navegador (⋮) e escolha Instalar aplicativo.";
       var bi = document.getElementById("ap-btn-instalar");
       if (bi) bi.hidden = true;
     }
@@ -60,5 +60,5 @@
     if (paginas >= 2) setTimeout(mostrar, 4000);
     else setTimeout(mostrar, 25000);
   }
-  if (isIOS) agendar();
+  agendar();
 })();
