@@ -1,4 +1,4 @@
-const CACHE = "amor-psicanalise-v3";
+const CACHE = "amor-psicanalise-v4";
 const SHELL = [
   "./", "./index.html", "./sobre.html", "./psicanalise.html", "./servicos.html",
   "./projeto-social.html", "./conteudo.html", "./faq.html", "./contato.html",
