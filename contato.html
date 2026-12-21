@@ -15,6 +15,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2314243d'/><text x='50' y='63' font-size='38' text-anchor='middle' fill='white' font-family='Georgia'>GV</text></svg>">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="manifest" href="/amorepsicanalise/manifest.webmanifest">
+<meta name="theme-color" content="#14243d">
+<link rel="apple-touch-icon" href="/amorepsicanalise/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <script>try{if(sessionStorage.getItem('ap-menu-oculto')==='1'){document.body.classList.add('menu-oculto');}}catch(e){}</script>
@@ -107,5 +112,16 @@
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
+<div id="ap-install-banner" class="ap-install-banner" hidden role="dialog" aria-label="Instalar aplicativo">
+  <div class="ap-install-text">
+    <strong>Deseja instalar o aplicativo?</strong>
+    <span id="ap-install-sub">Tenha o Amor e Psicanálise na sua tela inicial, com abertura rápida.</span>
+  </div>
+  <div class="ap-install-actions">
+    <button id="ap-btn-instalar" type="button">Instalar</button>
+    <button id="ap-btn-depois" type="button">Agora não</button>
+  </div>
+</div>
+<script src="/amorepsicanalise/assets/js/pwa.js" defer></script>
 </body>
 </html>
