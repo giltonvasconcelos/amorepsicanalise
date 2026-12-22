@@ -224,3 +224,7 @@ article .lendo, .article-body .lendo{
   html{scroll-behavior:auto}
 }
 .leitura-barra button[hidden]{display:none}
+/* Progresso do áudio narrado (discreto, só durante a reprodução) */
+.leitura-progresso{flex:1 1 100%;height:4px;border-radius:999px;background:var(--sage-2);overflow:hidden}
+.leitura-progresso[hidden]{display:none}
+.leitura-progresso span{display:block;height:100%;width:0;background:var(--green);border-radius:999px;transition:width .3s linear}

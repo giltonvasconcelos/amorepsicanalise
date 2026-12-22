@@ -114,8 +114,13 @@
     });
   }
 
-  /* --- Ouvir a matéria (Web Speech API, voz pt-BR quando houver) --- */
+  /* --- Ouvir a matéria: áudio narrado (MP3) com voz do navegador de reserva ---
+     Cada matéria tem sua narração em assets/audio/artigos/<slug>.mp3.
+     Se o áudio não carregar, cai para a leitura do navegador (Web Speech API). */
   var TTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+  var slugMatch=window.location.pathname.match(/\/artigos\/([^\/]+)\/?/);
+  var audioSrc=slugMatch?('../../assets/audio/artigos/'+slugMatch[1]+'.mp3'):null;
+  var audio=null, usandoAudio=false;
   var ICO_OUVIR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
   var ICO_PAUSA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
   var ICO_PARAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
@@ -162,6 +167,16 @@
     document.querySelectorAll('[data-parar]').forEach(function(b){
       b.hidden=(vozEstado==='parado');
     });
+    document.querySelectorAll('.leitura-progresso').forEach(function(p){
+      p.hidden=!(usandoAudio&&vozEstado!=='parado');
+    });
+  }
+  function atualizarProgresso(){
+    if(!audio||!audio.duration) return;
+    var pct=Math.min(100,(audio.currentTime/audio.duration)*100);
+    document.querySelectorAll('.leitura-progresso span').forEach(function(s){
+      s.style.width=pct+'%';
+    });
   }
   function montarFila(){
     var blocos=[];
@@ -202,28 +217,49 @@
   }
   function pararVoz(){
     vozEstado='parado'; fila=[]; filaIdx=0;
+    if(audio){audio.pause();audio.currentTime=0;}
     if(TTS) window.speechSynthesis.cancel();
     limparDestaque();
+    atualizarProgresso();
     atualizarBotoesVoz();
   }
+  function iniciarReserva(barra){
+    /* Reserva: voz do navegador, só se o MP3 não carregar */
+    usandoAudio=false;
+    if(!TTS){vozEstado='parado';atualizarBotoesVoz();aviso(barra,'Não foi possível carregar o áudio desta matéria');return;}
+    window.speechSynthesis.cancel();
+    fila=montarFila(); filaIdx=0;
+    if(!fila.length){vozEstado='parado';atualizarBotoesVoz();aviso(barra,'Não encontrei texto para ler nesta matéria');return;}
+    vozEstado='ouvindo'; atualizarBotoesVoz();
+    falarProximo();
+  }
   function alternarVoz(barra){
-    if(!TTS){aviso(barra,'Seu navegador não oferece leitura em voz alta');return;}
     if(vozEstado==='ouvindo'){
-      window.speechSynthesis.pause();
+      if(usandoAudio&&audio) audio.pause(); else if(TTS) window.speechSynthesis.pause();
       vozEstado='pausado'; atualizarBotoesVoz();
     }else if(vozEstado==='pausado'){
       vozEstado='ouvindo'; atualizarBotoesVoz();
-      window.speechSynthesis.resume();
-    }else{
-      window.speechSynthesis.cancel();
-      fila=montarFila(); filaIdx=0;
-      if(!fila.length){aviso(barra,'Não encontrei texto para ler nesta matéria');return;}
+      if(usandoAudio&&audio) audio.play().catch(function(){iniciarReserva(barra);});
+      else if(TTS) window.speechSynthesis.resume();
+    }else if(audioSrc){
+      if(!audio){
+        audio=new Audio(audioSrc);
+        audio.preload='auto';
+        audio.addEventListener('timeupdate',atualizarProgresso);
+        audio.addEventListener('ended',pararVoz);
+        audio.addEventListener('error',function(){
+          if(usandoAudio&&vozEstado!=='parado') iniciarReserva(barra);
+        });
+      }
+      usandoAudio=true;
       vozEstado='ouvindo'; atualizarBotoesVoz();
-      falarProximo();
+      audio.play().catch(function(){iniciarReserva(barra);});
+    }else{
+      iniciarReserva(barra);
     }
   }
-  window.addEventListener('pagehide',function(){if(TTS)window.speechSynthesis.cancel();});
-  window.addEventListener('beforeunload',function(){if(TTS)window.speechSynthesis.cancel();});
+  window.addEventListener('pagehide',function(){if(audio)audio.pause();if(TTS)window.speechSynthesis.cancel();});
+  window.addEventListener('beforeunload',function(){if(audio)audio.pause();if(TTS)window.speechSynthesis.cancel();});
 
   function montarBarra(classe){
     var barra=document.createElement('div');
@@ -234,13 +270,14 @@
       '<button type="button" data-fonte="menos" aria-label="Diminuir o tamanho da letra">A−</button>'+
       '<button type="button" data-fonte="mais" aria-label="Aumentar o tamanho da letra">A+</button>'+
       '<button type="button" data-alinhamento aria-pressed="false">'+ICO_ALINHAR+'<span class="txt">À esquerda</span></button>'+
-      (TTS?'<button type="button" data-ouvir><span class="ico">'+ICO_OUVIR+'</span><span class="txt">Ouvir a matéria</span></button>'+
+      ((audioSrc||TTS)?'<button type="button" data-ouvir><span class="ico">'+ICO_OUVIR+'</span><span class="txt">Ouvir a matéria</span></button>'+
            '<button type="button" data-parar hidden aria-label="Parar a leitura em voz alta">'+ICO_PARAR+'Parar</button>':'')+
       '<span class="espaco"></span>'+
       '<span class="rotulo">Compartilhar</span>'+
       '<a class="btn-share" target="_blank" rel="noopener" href="'+wa+'" aria-label="Compartilhar no WhatsApp">'+ICO_WA+'WhatsApp</a>'+
       '<button type="button" data-share="instagram" aria-label="Compartilhar no Instagram">'+ICO_IG+'Instagram</button>'+
-      '<span class="leitura-aviso" role="status" aria-live="polite"></span>';
+      '<span class="leitura-aviso" role="status" aria-live="polite"></span>'+
+      '<span class="leitura-progresso" hidden aria-hidden="true"><span></span></span>';
     barra.querySelector('[data-fonte="menos"]').addEventListener('click',function(){if(idx>0){idx--;aplicar();}});
     barra.querySelector('[data-fonte="mais"]').addEventListener('click',function(){if(idx<PASSOS.length-1){idx++;aplicar();}});
     barra.querySelector('[data-alinhamento]').addEventListener('click',function(){
