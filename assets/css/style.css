@@ -167,3 +167,60 @@ footer.site .small{color:#b9cfc0}
 #ap-btn-instalar { background: #2e7d5b; color: #fff; border: 0; }
 #ap-btn-depois { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); }
 @media (max-width: 560px) { .ap-install-banner { flex-direction: column; align-items: stretch; } .ap-install-actions { justify-content: flex-end; } }
+
+/* ===== Revisão 21/12/2026 — leitura: justificado, A−/A+, compartilhar, ilustração =====
+   Acrescentar ao final de assets/css/style.css (e subir a versão para style.css?v=5
+   nas páginas + atualizar o pré-cache do sw.js). */
+
+/* 1) Texto justificado só nos parágrafos de leitura das matérias.
+      Títulos, botões, menus e legendas curtas ficam como estão. */
+article p, .article-body p{
+  text-align:justify;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+article h1, article h2, article h3, .article-body h2, .article-body h3{text-align:left}
+
+/* 2) Tamanho da letra da matéria (variável ajustada pelos botões A−/A+) */
+article, .article-body{font-size:var(--leitura-fs,1.06rem);line-height:1.75}
+article h3, .article-body h3{font-size:1.18em}
+
+/* Barra de leitura (injetada pelo main.js no topo e no fim da matéria) */
+.leitura-barra{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:10px 0;margin:6px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.leitura-barra.fim{margin:26px 0 6px}
+.leitura-barra .rotulo{font-size:.85rem;color:var(--muted);font-weight:600;margin-right:2px}
+.leitura-barra button,.leitura-barra a.btn-share{
+  display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green-deep);
+  font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none}
+.leitura-barra button:hover,.leitura-barra a.btn-share:hover{background:var(--sage-2)}
+.leitura-barra button:disabled{opacity:.45;cursor:default}
+.leitura-barra .espaco{flex:1}
+.leitura-barra svg{width:17px;height:17px;flex:0 0 auto}
+.leitura-aviso{font-size:.88rem;color:var(--green);font-weight:600}
+
+/* 3) Ilustração pontual da matéria (uma por matéria, discreta) */
+.figura-materia{margin:26px 0}
+.figura-materia img{width:100%;height:auto;display:block;border-radius:var(--radius);
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.figura-materia figcaption{font-size:.88rem;color:var(--muted);margin-top:8px;text-align:left}
+
+/* ===== Complemento 21/12/2026 — alinhamento acessível + ouvir a matéria ===== */
+/* Alinhado à esquerda quando a pessoa prefere (botão na barra de leitura) */
+html.leitura-esquerda article p, html.leitura-esquerda .article-body p{
+  text-align:left;
+  hyphens:none;
+  -webkit-hyphens:none;
+}
+.leitura-barra button[aria-pressed="true"]{background:var(--sage);border-color:var(--green)}
+/* Parágrafo em leitura em voz alta: destaque discreto */
+article .lendo, .article-body .lendo{
+  background:var(--sage-2);
+  border-radius:8px;
+  box-shadow:0 0 0 6px var(--sage-2);
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+}
+.leitura-barra button[hidden]{display:none}

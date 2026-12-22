@@ -51,3 +51,213 @@
     });
   }
 })();
+
+/* ===== Revisão 21/12/2026 — barra de leitura das matérias =====
+   Acrescentar ao final de assets/js/main.js, dentro do IIFE existente.
+   Vale para todas as páginas com <article> (as matérias), sem editar uma a uma.
+   Não toca no formulário de contato (Formspree). */
+(function(){
+  var art=document.querySelector('article');
+  if(!art) return;
+
+  /* --- A− / A+ com preferência salva --- */
+  var PASSOS=[0.95,1.06,1.18,1.32,1.48]; /* rem; índice 1 = padrão */
+  var idx=1;
+  try{
+    var salvo=parseInt(localStorage.getItem('ap-leitura-idx'),10);
+    if(!isNaN(salvo)&&salvo>=0&&salvo<PASSOS.length) idx=salvo;
+  }catch(e){}
+  function aplicar(){
+    document.documentElement.style.setProperty('--leitura-fs',PASSOS[idx]+'rem');
+    try{localStorage.setItem('ap-leitura-idx',String(idx));}catch(e){}
+    document.querySelectorAll('[data-fonte="menos"]').forEach(function(b){b.disabled=(idx===0);});
+    document.querySelectorAll('[data-fonte="mais"]').forEach(function(b){b.disabled=(idx===PASSOS.length-1);});
+  }
+
+  /* --- Compartilhar: WhatsApp direto; Instagram via folha nativa / copiar link --- */
+  var titulo=(document.querySelector('h1')||{}).textContent||document.title;
+  titulo=titulo.trim();
+  var url=window.location.href.split('#')[0];
+  var texto=titulo+' — Amor e Psicanálise';
+  var wa='https://wa.me/?text='+encodeURIComponent(texto+'\n'+url);
+
+  var ICO_WA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>';
+  var ICO_IG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>';
+
+  function aviso(barra,msg){
+    var a=barra.querySelector('.leitura-aviso');
+    if(a){a.textContent=msg;setTimeout(function(){a.textContent='';},3500);}
+  }
+  function compartilharInstagram(barra){
+    if(navigator.share){
+      navigator.share({title:texto,text:texto,url:url}).catch(function(){});
+    }else if(navigator.clipboard){
+      navigator.clipboard.writeText(url).then(function(){
+        aviso(barra,'Link copiado — cole no Instagram');
+      });
+    }
+  }
+
+  /* --- Alinhamento: justificado (padrão) x à esquerda (acessibilidade) --- */
+  var alinhamento='justificado';
+  try{
+    if(localStorage.getItem('ap-leitura-alinhamento')==='esquerda') alinhamento='esquerda';
+  }catch(e){}
+  function aplicarAlinhamento(){
+    document.documentElement.classList.toggle('leitura-esquerda',alinhamento==='esquerda');
+    try{localStorage.setItem('ap-leitura-alinhamento',alinhamento);}catch(e){}
+    document.querySelectorAll('[data-alinhamento]').forEach(function(b){
+      var esquerda=(alinhamento==='esquerda');
+      b.setAttribute('aria-pressed',esquerda?'true':'false');
+      b.setAttribute('aria-label',esquerda?'Voltar ao texto justificado':'Alinhar o texto à esquerda, para facilitar a leitura');
+      b.querySelector('.txt').textContent=esquerda?'Justificar':'À esquerda';
+    });
+  }
+
+  /* --- Ouvir a matéria (Web Speech API, voz pt-BR quando houver) --- */
+  var TTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+  var ICO_OUVIR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+  var ICO_PAUSA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  var ICO_PARAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+  var ICO_ALINHAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg>';
+
+  var vozEstado='parado'; /* parado | ouvindo | pausado */
+  var fila=[], filaIdx=0, blocoAtual=null;
+
+  function vozPtBr(){
+    var vozes=window.speechSynthesis.getVoices()||[];
+    return vozes.filter(function(v){return /^pt[-_]BR/i.test(v.lang);})[0]||
+           vozes.filter(function(v){return /^pt/i.test(v.lang);})[0]||null;
+  }
+  if(TTS&&window.speechSynthesis.onvoiceschanged!==undefined){
+    window.speechSynthesis.onvoiceschanged=function(){};
+  }
+  function limparDestaque(){
+    if(blocoAtual){blocoAtual.classList.remove('lendo');blocoAtual=null;}
+  }
+  function destacar(el){
+    limparDestaque();
+    if(!el) return;
+    blocoAtual=el;
+    el.classList.add('lendo');
+    var r=el.getBoundingClientRect();
+    if(r.top<0||r.bottom>window.innerHeight){
+      el.scrollIntoView({block:'center',behavior:'smooth'});
+    }
+  }
+  function atualizarBotoesVoz(){
+    document.querySelectorAll('[data-ouvir]').forEach(function(b){
+      var txt=b.querySelector('.txt'), ico=b.querySelector('.ico');
+      if(vozEstado==='ouvindo'){
+        txt.textContent='Pausar'; ico.innerHTML=ICO_PAUSA;
+        b.setAttribute('aria-label','Pausar a leitura em voz alta');
+      }else if(vozEstado==='pausado'){
+        txt.textContent='Continuar'; ico.innerHTML=ICO_OUVIR;
+        b.setAttribute('aria-label','Continuar a leitura em voz alta');
+      }else{
+        txt.textContent='Ouvir a matéria'; ico.innerHTML=ICO_OUVIR;
+        b.setAttribute('aria-label','Ouvir a matéria em voz alta');
+      }
+    });
+    document.querySelectorAll('[data-parar]').forEach(function(b){
+      b.hidden=(vozEstado==='parado');
+    });
+  }
+  function montarFila(){
+    var blocos=[];
+    var h1=document.querySelector('h1');
+    if(h1&&h1.textContent.trim()) blocos.push({el:h1,texto:h1.textContent.trim()});
+    art.querySelectorAll('p,h2,h3,li,blockquote').forEach(function(el){
+      if(el.closest('figure')) return;
+      var t=el.textContent.replace(/\s+/g,' ').trim();
+      if(t.length>1) blocos.push({el:el,texto:t});
+    });
+    /* Frases curtas por vez: evita o corte de falas longas em alguns navegadores */
+    var itens=[];
+    blocos.forEach(function(b){
+      var frases=b.texto.match(/[^.!?…]+[.!?…]+["”)]?\s*|[^.!?…]+$/g)||[b.texto];
+      var atual='';
+      frases.forEach(function(f){
+        if((atual+f).length>220&&atual){itens.push({el:b.el,texto:atual.trim()});atual=f;}
+        else atual+=f;
+      });
+      if(atual.trim()) itens.push({el:b.el,texto:atual.trim()});
+    });
+    return itens;
+  }
+  function falarProximo(){
+    if(vozEstado!=='ouvindo') return;
+    if(filaIdx>=fila.length){pararVoz();return;}
+    var item=fila[filaIdx];
+    destacar(item.el);
+    var u=new SpeechSynthesisUtterance(item.texto);
+    u.lang='pt-BR'; u.rate=1;
+    var v=vozPtBr(); if(v) u.voice=v;
+    u.onend=function(){if(vozEstado==='ouvindo'){filaIdx++;falarProximo();}};
+    u.onerror=function(e){
+      if(e.error==='interrupted'||e.error==='canceled') return;
+      if(vozEstado==='ouvindo'){filaIdx++;falarProximo();}
+    };
+    window.speechSynthesis.speak(u);
+  }
+  function pararVoz(){
+    vozEstado='parado'; fila=[]; filaIdx=0;
+    if(TTS) window.speechSynthesis.cancel();
+    limparDestaque();
+    atualizarBotoesVoz();
+  }
+  function alternarVoz(barra){
+    if(!TTS){aviso(barra,'Seu navegador não oferece leitura em voz alta');return;}
+    if(vozEstado==='ouvindo'){
+      window.speechSynthesis.pause();
+      vozEstado='pausado'; atualizarBotoesVoz();
+    }else if(vozEstado==='pausado'){
+      vozEstado='ouvindo'; atualizarBotoesVoz();
+      window.speechSynthesis.resume();
+    }else{
+      window.speechSynthesis.cancel();
+      fila=montarFila(); filaIdx=0;
+      if(!fila.length){aviso(barra,'Não encontrei texto para ler nesta matéria');return;}
+      vozEstado='ouvindo'; atualizarBotoesVoz();
+      falarProximo();
+    }
+  }
+  window.addEventListener('pagehide',function(){if(TTS)window.speechSynthesis.cancel();});
+  window.addEventListener('beforeunload',function(){if(TTS)window.speechSynthesis.cancel();});
+
+  function montarBarra(classe){
+    var barra=document.createElement('div');
+    barra.className='leitura-barra'+(classe?' '+classe:'');
+    barra.setAttribute('aria-label','Ferramentas de leitura e compartilhamento');
+    barra.innerHTML=
+      '<span class="rotulo">Letra</span>'+
+      '<button type="button" data-fonte="menos" aria-label="Diminuir o tamanho da letra">A−</button>'+
+      '<button type="button" data-fonte="mais" aria-label="Aumentar o tamanho da letra">A+</button>'+
+      '<button type="button" data-alinhamento aria-pressed="false">'+ICO_ALINHAR+'<span class="txt">À esquerda</span></button>'+
+      (TTS?'<button type="button" data-ouvir><span class="ico">'+ICO_OUVIR+'</span><span class="txt">Ouvir a matéria</span></button>'+
+           '<button type="button" data-parar hidden aria-label="Parar a leitura em voz alta">'+ICO_PARAR+'Parar</button>':'')+
+      '<span class="espaco"></span>'+
+      '<span class="rotulo">Compartilhar</span>'+
+      '<a class="btn-share" target="_blank" rel="noopener" href="'+wa+'" aria-label="Compartilhar no WhatsApp">'+ICO_WA+'WhatsApp</a>'+
+      '<button type="button" data-share="instagram" aria-label="Compartilhar no Instagram">'+ICO_IG+'Instagram</button>'+
+      '<span class="leitura-aviso" role="status" aria-live="polite"></span>';
+    barra.querySelector('[data-fonte="menos"]').addEventListener('click',function(){if(idx>0){idx--;aplicar();}});
+    barra.querySelector('[data-fonte="mais"]').addEventListener('click',function(){if(idx<PASSOS.length-1){idx++;aplicar();}});
+    barra.querySelector('[data-alinhamento]').addEventListener('click',function(){
+      alinhamento=(alinhamento==='esquerda')?'justificado':'esquerda';
+      aplicarAlinhamento();
+    });
+    var bOuvir=barra.querySelector('[data-ouvir]');
+    if(bOuvir) bOuvir.addEventListener('click',function(){alternarVoz(barra);});
+    var bParar=barra.querySelector('[data-parar]');
+    if(bParar) bParar.addEventListener('click',pararVoz);
+    barra.querySelector('[data-share="instagram"]').addEventListener('click',function(){compartilharInstagram(barra);});
+    return barra;
+  }
+
+  art.parentNode.insertBefore(montarBarra(''),art);
+  art.parentNode.insertBefore(montarBarra('fim'),art.nextSibling);
+  aplicar();
+  aplicarAlinhamento();
+  atualizarBotoesVoz();
+})();
