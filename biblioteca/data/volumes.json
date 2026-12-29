@@ -1,0 +1,7 @@
+[
+ {"id":"esgotamento","title":"Esgotamento","subtitle":"O cansaço que não passa","status":"compra"},
+ {"id":"ansiedade","title":"Ansiedade","subtitle":"Quando o alarme não desliga","status":"em-breve"},
+ {"id":"luto","title":"Luto","subtitle":"A ausência que continua presente","status":"em-breve"},
+ {"id":"a-voz-que-cobra","title":"A voz que cobra","subtitle":"Autocobrança e culpa no cotidiano","status":"em-breve"},
+ {"id":"pedir-ajuda","title":"Pedir ajuda","subtitle":"Quando sustentar tudo vira peso","status":"em-breve"}
+]

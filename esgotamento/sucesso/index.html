@@ -1,0 +1,116 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seu e-book — Esgotamento · Escuta do Cotidiano</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F5EFE6;color:#33383F;font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+.wrap{max-width:640px;margin:auto;padding:28px 18px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.brand{font-family:Georgia,serif;font-weight:700;color:#14243D}.series{color:#6E2434;font-weight:700}
+.card{background:#FFFDF8;border:1px solid #EFE6DA;border-radius:18px;padding:30px 24px;margin-top:26px;box-shadow:0 4px 18px rgba(20,36,61,.07);text-align:center}
+.seal{display:inline-block;background:#6E2434;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+h1{font-family:Georgia,serif;color:#14243D;font-size:36px;line-height:1.15;margin:18px 0 8px}
+p{font-size:17px}.muted{color:#5b6068;font-size:15px}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:10px;padding:16px 18px;font-weight:800;margin-top:16px}
+.primary{background:#6E2434;color:#fff}.secondary{background:#fff;color:#14243D;border:2px solid #14243D}
+.spinner{width:44px;height:44px;margin:22px auto 6px;border-radius:50%;border:5px solid #EFE6DA;border-top-color:#6E2434;animation:girar 1s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+footer{text-align:center;color:#5b6068;font-size:14px;margin-top:26px}
+[hidden]{display:none!important}
+</style></head><body>
+<main class="wrap">
+<div class="top"><span class="brand">Amor e Psicanálise</span><span class="series">Escuta do Cotidiano</span></div>
+
+<section class="card" id="aguardando">
+<span class="seal">Pagamento em confirmação</span>
+<div class="spinner" aria-hidden="true"></div>
+<h1>Aguardando a confirmação do pagamento…</h1>
+<p>Assim que o Mercado Pago confirmar, seu e-book é liberado aqui mesmo, sem precisar fazer mais nada.</p>
+<p class="muted">O mesmo link de acesso também vai para o seu e-mail, como reserva. Se demorar, confira a caixa de entrada e o spam.</p>
+</section>
+
+<section class="card" id="aprovado" hidden>
+<span class="seal">Pagamento aprovado</span>
+<h1>Seu e-book foi liberado</h1>
+<p><strong>Esgotamento: O cansaço que não passa</strong> já está na sua biblioteca. Boa leitura!</p>
+<a class="btn primary" id="abrir" href="#">Abrir meu e-book</a>
+<p class="muted">Guarde o e-mail que enviamos: ele traz o mesmo link, caso precise abrir em outro aparelho (até 3).</p>
+</section>
+
+<section class="card" id="problema" hidden>
+<span class="seal">Algo não fechou</span>
+<h1 id="problema-titulo">Não conseguimos confirmar agora</h1>
+<p id="problema-texto">Confira o e-mail da compra: o link de acesso chega por lá assim que o pagamento é confirmado.</p>
+<a class="btn secondary" href="../">Voltar à página do e-book</a>
+</section>
+
+<footer>Em sofrimento intenso, procure ajuda: CVV 188 · SAMU 192<br>Amor e Psicanálise · Série Escuta do Cotidiano</footer>
+</main>
+<script>
+(function () {
+  var API = 'https://obwkbvdvizjuijaxsjlo.supabase.co/functions/v1';
+  var q = new URLSearchParams(location.search);
+  var order = q.get('order') || '';
+  var claim = q.get('claim') || '';
+  var tentativas = 0, MAX = 30; // ~2 minutos, de 4 em 4 segundos
+  function mostrar(id) {
+    ['aguardando', 'aprovado', 'problema'].forEach(function (s) {
+      document.getElementById(s).hidden = s !== id;
+    });
+  }
+  function problema(titulo, texto) {
+    document.getElementById('problema-titulo').textContent = titulo;
+    document.getElementById('problema-texto').textContent = texto;
+    mostrar('problema');
+  }
+  if (!order || !claim) {
+    problema('Link incompleto',
+      'Este endereço chegou sem os dados do pedido. Use o link enviado ao e-mail da compra, ou volte à página do e-book.');
+    return;
+  }
+  function consultar() {
+    tentativas++;
+    fetch(API + '/escuta-order-status', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ order_id: order, claim: claim })
+    }).then(function (resp) {
+      return resp.json().catch(function () { return {}; }).then(function (dados) {
+        return { status: resp.status, dados: dados };
+      });
+    }).then(function (r) {
+      if (r.status === 404) {
+        problema('Pedido não encontrado',
+          'Não localizamos este pedido. Confira se abriu o link completo, ou use o link enviado ao e-mail da compra.');
+        return;
+      }
+      var st = r.dados.status || '';
+      if (st === 'approved' && r.dados.access_url) {
+        document.getElementById('abrir').href = r.dados.access_url;
+        mostrar('aprovado');
+        return;
+      }
+      if (st === 'rejected' || st === 'cancelled' || st === 'refunded' || st === 'charged_back') {
+        problema('Pagamento não concluído',
+          'O pagamento não foi aprovado, então o e-book ainda não foi liberado. Você pode tentar de novo na página do e-book.');
+        return;
+      }
+      if (tentativas >= MAX) {
+        problema('Ainda aguardando confirmação',
+          'A confirmação está demorando mais que o normal. O link de acesso chega ao seu e-mail assim que o pagamento for confirmado — confira também o spam.');
+        return;
+      }
+      setTimeout(consultar, 4000);
+    }).catch(function () {
+      if (tentativas >= MAX) {
+        problema('Ainda aguardando confirmação',
+          'Não conseguimos consultar agora. O link de acesso chega ao seu e-mail assim que o pagamento for confirmado — confira também o spam.');
+        return;
+      }
+      setTimeout(consultar, 4000);
+    });
+  }
+  consultar();
+})();
+</script>
+</body></html>

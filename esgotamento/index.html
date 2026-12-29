@@ -18,6 +18,17 @@ iframe{width:100%;height:760px;border:0;background:#fff}.price{display:grid;grid
 .author{display:flex;gap:16px;align-items:flex-start}.gv{flex:0 0 56px;height:56px;border-radius:50%;background:#14243D;color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-weight:700}
 footer{text-align:center;color:#5b6068;font-size:14px;margin-top:26px}.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;box-shadow:0 10px 28px rgba(20,36,61,.28)}
 @media(max-width:640px){h1{font-size:44px}.sub{font-size:24px}.cols,.price{grid-template-columns:1fr}iframe{height:820px}section{padding:20px}.pain h2{font-size:27px}}
+.reserve{display:block;text-align:center;margin-top:10px;font-size:13px;color:#5b6068}
+.reserve a{color:#5b6068}
+button.btn{width:100%;border:0;font:inherit;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(20,36,61,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.modal[hidden]{display:none}
+.modal-box{background:#FFFDF8;border-radius:18px;padding:26px 22px;max-width:440px;width:100%;box-shadow:0 18px 44px rgba(20,36,61,.3)}
+.modal-box h2{margin-top:0}.modal-box label{display:block;font-weight:700;margin:14px 0 6px}
+.modal-box input{width:100%;padding:13px;border:1px solid #d8cbb2;border-radius:10px;font-size:16px;background:#fff}
+.modal-box .erro{color:#6E2434;font-weight:700;min-height:1.2em}
+.modal-box .fechar{background:none;border:0;color:#5b6068;text-decoration:underline;cursor:pointer;font:inherit;margin-top:10px}
+.aviso-pagamento{background:#FBF3F0;border:2px solid #6E2434;border-radius:14px;padding:16px 18px;margin-top:18px;font-weight:700;color:#14243D}
 </style></head><body>
 
 <main class="wrap">
@@ -27,7 +38,7 @@ footer{text-align:center;color:#5b6068;font-size:14px;margin-top:26px}.sticky{po
 <h1>Esgotamento</h1><p class="sub">O cansaço que não passa</p>
 <img class="cover" src="assets/capa.jpg" alt="Capa do e-book Esgotamento: O cansaço que não passa">
 <p class="promise">Uma leitura curta para compreender por que descansar nem sempre recupera — sem promessa de cura e em linguagem simples.</p>
-<div class="actions"><a class="btn secondary" href="#amostra">Receber amostra gratuita</a><a class="btn primary" href="https://mpago.la/15SyS7P">Comprar direto — R$ 10,32 · 20% OFF</a></div>
+<div class="actions"><a class="btn secondary" href="#amostra">Receber amostra gratuita</a><button class="btn primary" type="button" data-comprar>Comprar direto — R$ 10,32 · 20% OFF</button></div>
 </header>
 
 <section class="pain"><h2>Você descansa, mas continua cansado?</h2><p>Dorme, para um pouco, tenta recuperar o fôlego — e o peso volta.</p></section>
@@ -48,7 +59,8 @@ footer{text-align:center;color:#5b6068;font-size:14px;margin-top:26px}.sticky{po
 <iframe title="Formulário Brevo para receber a amostra gratuita" src="https://c4b65432.sibforms.com/v2/serve/MUIFAKIFd8uOSdXQi2s4Q-6qij9IvtdGPV9q6r0oIB6LLcusasvh8TchKdOSgk-80FTMElU2X5mGNRq2rB09q9Zl5AZOYai5t74ByKgvQ0eYvhS-pYcts8DzgnELnxAtKsGqh0t693-S7xUikN--dQGWPzBGrTP3fIW93VTSDO8PFWrom7QQobBLL5jNjlASV_uxnxUGgaE5wYTdHg==" loading="lazy"></iframe></section>
 
 <section><h2>Quer continuar a leitura?</h2><div class="price">
-<div class="card"><div class="off">Direto com o autor · lançamento</div><div class="old">De R$ 12,90</div><div class="value">R$ 10,32</div><p><strong>20% OFF</strong> comprando pelo canal próprio.</p><a class="btn primary" href="https://mpago.la/15SyS7P">Comprar agora</a></div>
+<div class="card"><div class="off">Direto com o autor · lançamento</div><div class="old">De R$ 12,90</div><div class="value">R$ 10,32</div><p><strong>20% OFF</strong> comprando pelo canal próprio.</p><button class="btn primary" type="button" data-comprar>Comprar agora</button>
+<span class="reserve">Prefere o link direto? <a href="https://mpago.la/15SyS7P">Pagar pelo link do Mercado Pago</a> (liberação manual).</span></div>
 <div class="card alt"><div class="off">Amazon Kindle</div><div class="value">R$ 12,90</div><p>Alternativa complementar para quem prefere Kindle.</p><span class="btn secondary" aria-disabled="true">Amazon — em breve</span></div>
 </div></section>
 
@@ -56,4 +68,71 @@ footer{text-align:center;color:#5b6068;font-size:14px;margin-top:26px}.sticky{po
 <footer>Em sofrimento intenso, procure ajuda: CVV 188 · SAMU 192<br>Amor e Psicanálise · Série Escuta do Cotidiano</footer>
 </main>
 <a class="btn primary sticky" href="#amostra">Receber amostra gratuita</a>
+
+<div class="modal" id="modal-compra" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+<div class="modal-box">
+<h2 id="modal-titulo">Comprar Esgotamento</h2>
+<p><strong>R$ 10,32</strong> · 20% OFF no lançamento. Pagamento pelo Mercado Pago (Pix ou cartão). Assim que confirmar, o e-book abre na sua biblioteca e o link também vai para o seu e-mail.</p>
+<form id="form-compra">
+<label for="compra-nome">Seu nome</label>
+<input id="compra-nome" name="name" autocomplete="name" required maxlength="120">
+<label for="compra-email">Seu melhor e-mail</label>
+<input id="compra-email" name="email" type="email" autocomplete="email" required>
+<p class="erro" id="compra-erro" role="alert"></p>
+<button class="btn primary" type="submit" id="compra-enviar">Ir para o pagamento — R$ 10,32</button>
+</form>
+<button class="fechar" type="button" id="modal-fechar">Agora não</button>
+</div></div>
+<script>
+(function(){
+var API='https://obwkbvdvizjuijaxsjlo.supabase.co/functions/v1';
+var modal=document.getElementById('modal-compra');
+var form=document.getElementById('form-compra');
+var erro=document.getElementById('compra-erro');
+var enviar=document.getElementById('compra-enviar');
+if(new URLSearchParams(location.search).get('pagamento')==='nao-concluido'){
+  var aviso=document.createElement('div');aviso.className='aviso-pagamento';
+  aviso.textContent='O pagamento não foi concluído. Nada foi cobrado — você pode tentar de novo quando quiser.';
+  document.querySelector('.hero').after(aviso);
+}
+function abrir(){modal.hidden=false;document.getElementById('compra-nome').focus();}
+function fechar(){modal.hidden=true;}
+document.querySelectorAll('[data-comprar]').forEach(function(b){b.addEventListener('click',abrir);});
+document.getElementById('modal-fechar').addEventListener('click',fechar);
+modal.addEventListener('click',function(e){if(e.target===modal)fechar();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar();});
+function chaveIdempotencia(email){
+  var guardada=sessionStorage.getItem('escuta-checkout-key');
+  var dono=sessionStorage.getItem('escuta-checkout-email');
+  if(guardada&&dono===email)return guardada;
+  var chave=(crypto.randomUUID?crypto.randomUUID():
+    [...crypto.getRandomValues(new Uint8Array(24))].map(function(b){return b.toString(16).padStart(2,'0');}).join(''));
+  sessionStorage.setItem('escuta-checkout-key',chave);
+  sessionStorage.setItem('escuta-checkout-email',email);
+  return chave;
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();erro.textContent='';
+  var nome=document.getElementById('compra-nome').value.trim();
+  var email=document.getElementById('compra-email').value.trim().toLowerCase();
+  if(!nome||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    erro.textContent='Confira nome e e-mail para continuar.';return;
+  }
+  enviar.disabled=true;enviar.textContent='Abrindo o pagamento…';
+  fetch(API+'/escuta-create-checkout',{
+    method:'POST',
+    headers:{'content-type':'application/json','x-idempotency-key':chaveIdempotencia(email)},
+    body:JSON.stringify({name:nome,email:email,product_id:'esgotamento'})
+  }).then(function(resp){
+    return resp.json().catch(function(){return {};}).then(function(d){return{ok:resp.ok,d:d};});
+  }).then(function(r){
+    if(r.ok&&r.d.checkout_url){location.href=r.d.checkout_url;return;}
+    throw new Error(r.d.error||'falha');
+  }).catch(function(){
+    enviar.disabled=false;enviar.textContent='Ir para o pagamento — R$ 10,32';
+    erro.textContent='Não foi possível abrir o pagamento agora. Tente de novo ou use o link direto do Mercado Pago na página.';
+  });
+});
+})();
+</script>
 </body></html>
