@@ -66,7 +66,7 @@ button.btn{width:100%;border:0;font:inherit;cursor:pointer}
 <button class="btn primary" type="submit" id="amostra-enviar">Receber amostra agora</button>
 </form><div id="amostra-liberada" hidden role="status" style="margin-top:18px;background:#EEF7EE;border:2px solid #2E7D32;border-radius:14px;padding:20px">
 <h3 style="margin:0 0 8px;color:#14243D;font-family:Georgia,serif;font-size:26px">Pronto! Sua amostra está liberada</h3>
-<p style="margin:0 0 16px">Leia agora, sem esperar o e-mail. Também enviamos o acesso para sua caixa de entrada, como reserva — confira spam/lixo eletrônico se não encontrar.</p>
+<p style="margin:0 0 16px">Leia agora na biblioteca, sem esperar o e-mail. Também enviamos o acesso para sua caixa de entrada, como reserva — confira spam/lixo eletrônico se não encontrar.</p>
 <div style="display:grid;gap:12px">
 <a class="btn primary" id="btn-ler-amostra" href="#" rel="nofollow">Ler a amostra agora</a>
 <a class="btn secondary" id="btn-baixar-amostra" href="#" download rel="nofollow">Baixar o PDF da amostra (12 páginas)</a>
@@ -175,7 +175,8 @@ form.addEventListener('submit',function(e){
       return resp.json().catch(function(){return {};}).then(function(d){return{ok:resp.ok,d:d};});
     }).then(function(r){
       if(r.ok&&r.d.leitura_url&&r.d.pdf_url){
-        document.getElementById('btn-ler-amostra').href=r.d.leitura_url;
+        try{localStorage.setItem('escuta-amostra-liberada','1');localStorage.setItem('escuta-amostra-pdf',r.d.pdf_url);}catch(e){}
+        document.getElementById('btn-ler-amostra').href='https://giltonvasconcelos.github.io/links/biblioteca/#/amostra';
         document.getElementById('btn-baixar-amostra').href=r.d.pdf_url;
         form.hidden=true;
         painel.hidden=false;
