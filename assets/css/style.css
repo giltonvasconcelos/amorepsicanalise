@@ -228,3 +228,86 @@ article .lendo, .article-body .lendo{
 .leitura-progresso{flex:1 1 100%;height:4px;border-radius:999px;background:var(--sage-2);overflow:hidden}
 .leitura-progresso[hidden]{display:none}
 .leitura-progresso span{display:block;height:100%;width:0;background:var(--green);border-radius:999px;transition:width .3s linear}
+
+/* ===== Padrão de acessibilidade aprovado 31/12/2026 — matérias =====
+   Barra superior discreta 1 linha (Matérias Enviar Letra Rolar − + Ouvir),
+   ícones com rótulo curto, fundo sólido, botões grandes; Letra abre
+   letra/tema/contraste/espaçamento e fecha sozinho; some ao descer,
+   volta ao arrastar para cima. Mesmo desenho da biblioteca. */
+article,.article-body{line-height:var(--leitura-lh,1.75)}
+.leitura-topo{position:sticky;top:79px;z-index:55;margin:6px 0 18px;transition:transform .35s ease,opacity .35s ease;will-change:transform,opacity}
+.leitura-topo.oculta{transform:translateY(-140%);opacity:0;pointer-events:none}
+.leitura-topo .barra-leitura{display:flex;flex-wrap:nowrap;gap:.3rem;padding:.4rem;background:#101B2B;border:0;border-radius:22px;box-shadow:0 10px 28px rgba(16,27,43,.35);font-size:.85rem}
+.leitura-topo .barra-leitura a,.leitura-topo .barra-leitura button{flex:1 1 auto;min-height:54px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:.25rem;padding:.3rem .35rem;background:transparent;color:#F7F3EA;border:1.5px solid rgba(247,243,234,.53);border-radius:16px;font:inherit;font-weight:700;white-space:nowrap;text-decoration:none;cursor:pointer}
+.leitura-topo .barra-leitura a:hover,.leitura-topo .barra-leitura button:hover{background:rgba(247,243,234,.14);color:#F7F3EA}
+.leitura-topo .barra-leitura .barra-icone{flex-direction:column;gap:.05rem;font-size:.68rem;line-height:1;padding:.3rem .2rem}
+.leitura-topo .barra-icone svg{width:24px;height:24px}
+.leitura-topo .barra-leitura .rolagem-passo{flex:0 0 46px;font-size:1.5rem;line-height:1}
+.leitura-topo .barra-leitura .ouvir-topo{background:#FFFDF8;color:#101B2B;border-color:#FFFDF8;font-size:.95rem}
+.leitura-topo .barra-leitura .ouvir-topo:hover{background:#FFFDF8;color:#101B2B}
+.leitura-topo .barra-leitura .ouvir-topo svg{width:20px;height:20px}
+.leitura-topo .barra-leitura .parar-topo{flex:0 0 46px}
+.leitura-topo .barra-leitura .parar-topo svg{width:18px;height:18px}
+.leitura-topo .barra-leitura button[hidden]{display:none}
+.leitura-topo .leitura-progresso{display:block;margin-top:.45rem}
+.leitura-topo .barra-acess{position:static;background:#FFFDF8;color:#17212B;border:2px solid #8B93A1;border-radius:18px;padding:.6rem .7rem;margin-top:.5rem;box-shadow:0 10px 28px rgba(20,36,61,.22)}
+.leitura-topo .barra-acess.fechada{display:none}
+.leitura-topo .acess-linha{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.leitura-topo .barra-acess button{min-height:48px;min-width:48px;display:inline-flex;align-items:center;gap:.4rem;border:2px solid #14243D;background:#FFFDF8;color:#17212B;border-radius:999px;padding:.5rem .9rem;font:inherit;font-size:1rem;cursor:pointer}
+.leitura-topo .barra-acess button svg{width:18px;height:18px}
+.leitura-topo .barra-acess button[aria-pressed="true"]{background:#E3EFE4;border-color:#1E4D36}
+.leitura-topo .barra-acess button:disabled{opacity:.45;cursor:default}
+.leitura-topo button:focus-visible,.leitura-topo a:focus-visible{outline:4px solid #E8862E;outline-offset:2px}
+.ap-leitura-toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%) translateY(20px);background:#101B2B;color:#F7F3EA;padding:.7rem 1rem;border-radius:999px;z-index:90;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:92vw;text-align:center}
+.ap-leitura-toast.visivel{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:560px){
+  .leitura-topo{top:75px}
+  .leitura-topo .barra-leitura{gap:.18rem;padding:.3rem;border-radius:18px;font-size:.72rem}
+  .leitura-topo .barra-leitura a,.leitura-topo .barra-leitura button{min-height:52px;padding:.25rem .12rem;border-radius:14px}
+  .leitura-topo .barra-leitura .barra-icone{font-size:.6rem}
+  .leitura-topo .barra-icone svg{width:21px;height:21px}
+  .leitura-topo .barra-leitura .rolagem-passo,.leitura-topo .barra-leitura .parar-topo{flex-basis:38px}
+  .leitura-topo .barra-leitura .ouvir-topo{font-size:.8rem}
+}
+/* Tema escuro (só onde o padrão é aplicado: matérias) */
+html.ap-tema-escuro{--bg:#15171D;--surface:#20242E;--ink:#F0E9DC;--muted:#B9B0A0;--green:#7FBF9E;--green-deep:#BFE3CF;--sage:#26382E;--sage-2:#1E2A24;--lav:#2C2740;--lav-2:#232033;--lav-ink:#C4B5E8;--terra:#E5A37E;--terra-deep:#F0B894;--sand:#2A2419;--line:#3A4050}
+html.ap-tema-escuro body{background:var(--bg);color:var(--ink)}
+html.ap-tema-escuro .site-header{background:#15171D}
+html.ap-tema-escuro .lead,html.ap-tema-escuro .article-body p,html.ap-tema-escuro ul.clean li{color:var(--ink)}
+html.ap-tema-escuro .card,html.ap-tema-escuro details.faq-item,html.ap-tema-escuro .faq details,html.ap-tema-escuro .check-list li,html.ap-tema-escuro .step,html.ap-tema-escuro .mfo-card,html.ap-tema-escuro .form-card{background:var(--surface)}
+html.ap-tema-escuro section.alt{background:#1B1E26}
+html.ap-tema-escuro .main-nav a{color:var(--ink)}
+html.ap-tema-escuro .main-nav a.active{background:#2E7D5B;color:#fff}
+html.ap-tema-escuro .main-nav a.nav-cta{background:#A9552F;color:#fff}
+html.ap-tema-escuro .btn{background:#2E7D5B;border-color:#2E7D5B;color:#fff}
+html.ap-tema-escuro .btn-light,html.ap-tema-escuro .btn-outline{background:var(--surface);color:var(--green-deep)}
+html.ap-tema-escuro input,html.ap-tema-escuro select,html.ap-tema-escuro textarea{background:var(--surface);color:var(--ink)}
+html.ap-tema-escuro .leitura-barra button,html.ap-tema-escuro .leitura-barra a.btn-share{background:var(--surface);color:var(--green-deep)}
+html.ap-tema-escuro .leitura-topo .barra-acess{background:#101B2B;color:#F7F3EA;border-color:#D8DEE9}
+html.ap-tema-escuro .leitura-topo .barra-acess button{background:#1B2A40;color:#F7F3EA;border-color:#D8DEE9}
+html.ap-tema-escuro .leitura-topo .barra-acess button[aria-pressed="true"]{background:#2E4A3A;border-color:#7FBF9E}
+@media(max-width:900px){html.ap-tema-escuro .main-nav{background:#1B1E26}}
+/* Contraste alto */
+html.ap-contraste{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#000000;--muted:#000000;--green:#004D2B;--green-deep:#00331C;--sage:#FFFFFF;--sage-2:#FFFFFF;--lav:#FFFFFF;--lav-2:#FFFFFF;--lav-ink:#1A0050;--terra:#7A2E0E;--terra-deep:#5E2108;--sand:#FFFFFF;--line:#000000}
+html.ap-contraste body{background:#fff;color:#000}
+html.ap-contraste .site-header{background:#fff;border-bottom:2px solid #000}
+html.ap-contraste .lead,html.ap-contraste .small,html.ap-contraste .article-body p,html.ap-contraste .figura-materia figcaption{color:#000}
+html.ap-contraste .leitura-topo .barra-leitura{background:#000;box-shadow:none}
+html.ap-contraste .leitura-topo .barra-leitura a,html.ap-contraste .leitura-topo .barra-leitura button{color:#fff;border-color:#fff}
+html.ap-contraste .leitura-topo .barra-leitura .ouvir-topo{background:#fff;color:#000;border-color:#fff}
+html.ap-contraste .leitura-topo .barra-acess{background:#fff;color:#000;border-color:#000}
+html.ap-contraste .leitura-topo .barra-acess button{background:#fff;color:#000;border-color:#000}
+html.ap-contraste .leitura-topo .barra-acess button[aria-pressed="true"]{background:#000;color:#fff}
+html.ap-contraste .notice{border-color:#000;border-left-color:#000;color:#000}
+html.ap-tema-escuro.ap-contraste{--bg:#000000;--surface:#000000;--ink:#FFFFFF;--muted:#FFFFFF;--green:#8FE3B5;--green-deep:#FFFFFF;--sage:#000000;--sage-2:#000000;--lav:#000000;--lav-2:#000000;--lav-ink:#D9C8FF;--terra:#FFC49B;--terra-deep:#FFC49B;--sand:#000000;--line:#FFFFFF}
+html.ap-tema-escuro.ap-contraste body{background:#000;color:#fff}
+html.ap-tema-escuro.ap-contraste .site-header{background:#000;border-bottom:2px solid #fff}
+html.ap-tema-escuro.ap-contraste .lead,html.ap-tema-escuro.ap-contraste .small,html.ap-tema-escuro.ap-contraste .article-body p,html.ap-tema-escuro.ap-contraste .figura-materia figcaption{color:#fff}
+html.ap-tema-escuro.ap-contraste .leitura-topo .barra-acess{background:#000;color:#fff;border-color:#fff}
+html.ap-tema-escuro.ap-contraste .leitura-topo .barra-acess button{background:#000;color:#fff;border-color:#fff}
+html.ap-tema-escuro.ap-contraste .leitura-topo .barra-acess button[aria-pressed="true"]{background:#fff;color:#000}
+html.ap-tema-escuro.ap-contraste .notice{border-color:#fff;border-left-color:#fff;color:#fff}
+html.ap-tema-escuro .logo{background:#2E7D5B;color:#fff}
+html.ap-tema-escuro .menu-btn{background:#2E7D5B;color:#fff}
+html.ap-contraste .logo,html.ap-contraste .menu-btn{background:#000;color:#fff}
+html.ap-tema-escuro.ap-contraste .logo,html.ap-tema-escuro.ap-contraste .menu-btn{background:#fff;color:#000}
