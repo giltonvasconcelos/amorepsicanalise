@@ -1,9 +1,9 @@
 // Service worker público: só a casca do app. Nenhum conteúdo do livro vai no pacote;
 // capítulos e imagens chegam depois da validação, por URLs assinadas, e ficam
 // guardados neste aparelho no cache "escuta-conteudo-v1" para leitura offline.
-const CACHE = 'escuta-biblioteca-v2';
+const CACHE = 'escuta-biblioteca-v3';
 const CACHE_CONTEUDO = 'escuta-conteudo-v1';
-const CASCA = ['./', 'index.html', 'css/app.css?v=20261231-instalar', 'js/app.js?v=20261231-instalar', 'manifest.webmanifest',
+const CASCA = ['./', 'index.html', 'css/app.css?v=20261231-instalar2', 'js/app.js?v=20261231-instalar2', 'manifest.webmanifest',
   'data/volumes.json', '../icons/icon-192.png', '../icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(CASCA)).then(() => self.skipWaiting())));

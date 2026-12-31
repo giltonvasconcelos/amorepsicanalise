@@ -177,6 +177,7 @@ async function biblioteca() {
  <h1>Escuta do Cotidiano</h1><p class="sub">Leituras curtas para compreender o que pesa no cotidiano.</p>
  <div class="botoes" style="justify-content:center">
  <button class="botao secundario" data-share>Compartilhar amostra</button>
+ ${botaoInstalar()}
  <a class="botao secundario" href="#/codigo">Tenho um código</a></div></section>
  ${acesso.estado === 'verificando' ? '<div class="aviso">Confirmando seu acesso…</div>' : ''}
  ${acesso.mensagem ? `<div class="aviso">${acesso.mensagem}</div>` : ''}
