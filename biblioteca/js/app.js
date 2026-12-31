@@ -19,7 +19,18 @@ function aplicar() {
 }
 aplicar();
 $('#btn-tema').onclick = () => { estado.tema = estado.tema === 'claro' ? 'escuro' : 'claro'; salvar(); aplicar(); };
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
+let appInstalado = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; atualizarBotoesInstalar(); });
+window.addEventListener('appinstalled', () => { appInstalado = true; deferredInstall = null; atualizarBotoesInstalar(); toast('E-book instalado. Abra pelo ícone na tela inicial para ler depois.'); });
+function atualizarBotoesInstalar() {
+  document.querySelectorAll('[data-install]').forEach(b => { b.hidden = appInstalado; });
+  document.querySelectorAll('[data-install-note]').forEach(n => { n.hidden = !appInstalado; });
+}
+function botaoInstalar(rotulo = 'Instalar e-book para ler depois') {
+  return appInstalado
+    ? '<span class="aviso" data-install-note>✓ E-book instalado neste aparelho</span>'
+    : `<button class="botao secundario" data-install>${rotulo}</button>`;
+}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 function toast(msg) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
@@ -134,8 +145,19 @@ async function compartilhar() {
   }
 }
 async function instalar() {
-  if (deferredInstall) { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; }
-  else toast('No menu do navegador, escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.');
+  if (appInstalado) { toast('O e-book já está instalado neste aparelho.'); atualizarBotoesInstalar(); return; }
+  if (deferredInstall) {
+    deferredInstall.prompt();
+    const escolha = await deferredInstall.userChoice;
+    deferredInstall = null;
+    if (escolha && escolha.outcome === 'accepted') toast('Instalando… depois abra pelo ícone na tela inicial.');
+    else toast('Instalação não concluída. Você pode tentar de novo por este botão ou pelo menu do navegador.');
+  } else {
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    toast(ios
+      ? 'No Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”.'
+      : 'Seu navegador não mostrou a instalação automática. No menu (⋮), escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.');
+  }
 }
 function ligarComuns() {
   document.querySelectorAll('[data-share]').forEach(b => b.onclick = compartilhar);
@@ -153,7 +175,7 @@ async function biblioteca() {
   const liberado = acesso.estado === 'liberado' && livro;
   app.innerHTML = `<section class="hero"><span class="selo">Biblioteca</span>
  <h1>Escuta do Cotidiano</h1><p class="sub">Leituras curtas para compreender o que pesa no cotidiano.</p>
- <div class="botoes" style="justify-content:center"><button class="botao secundario" data-install>Instalar no celular</button>
+ <div class="botoes" style="justify-content:center">
  <button class="botao secundario" data-share>Compartilhar amostra</button>
  <a class="botao secundario" href="#/codigo">Tenho um código</a></div></section>
  ${acesso.estado === 'verificando' ? '<div class="aviso">Confirmando seu acesso…</div>' : ''}
@@ -170,7 +192,8 @@ async function biblioteca() {
  ${v.id === 'esgotamento'
     ? (liberado
       ? `<p><strong>Liberado para você</strong>${p ? ` · ${progressoLivro()}% lido` : ''}</p><div class="botoes">
- <a class="botao" href="#/ler/esgotamento/${p ? p.capitulo : 0}">${p ? 'Continuar leitura' : 'Ler agora'}</a>
+ <a class="botao" href="#/ler/esgotamento/${p ? p.capitulo : 0}">${p ? 'Continuar leitura' : 'Iniciar leitura'}</a>
+ ${botaoInstalar()}
  <a class="botao secundario" href="#/sumario">Sumário</a>
  <button class="botao secundario" data-share>Compartilhar</button></div>`
       : `<p>Disponível para compra</p><div class="botoes">
@@ -266,7 +289,7 @@ function codigo() {
 }
 function ajuda() {
   app.innerHTML = `<section class="leitor"><h1>Ajuda</h1>
- <div class="aviso"><h2>Instalar no celular</h2><p>Toque em Instalar. Se o aparelho não mostrar a opção, use o menu do navegador: “Instalar aplicativo” ou “Adicionar à tela inicial”. Depois de abrir uma vez com internet, a leitura funciona também sem conexão.</p><button class="botao" data-install>Instalar</button></div>
+ <div class="aviso"><h2>Instalar no celular</h2><p>Toque em Instalar. Se o aparelho não mostrar a opção, use o menu do navegador: “Instalar aplicativo” ou “Adicionar à tela inicial”. Depois de abrir uma vez com internet, a leitura funciona também sem conexão.</p>${botaoInstalar()}</div>
  <div class="aviso"><h2>Recuperar acesso</h2><p>Use o link enviado ao e-mail da compra. Se não encontrar, confira spam/lixo eletrônico. O acesso vale para até 3 aparelhos; para liberar em outro, abra primeiro em um aparelho já liberado ou peça ajuda pelo e-mail da compra.</p><a class="botao secundario" href="#/codigo">Tenho um código</a></div>
  <div class="aviso"><h2>Leitura</h2><p>A−/A+ ajusta a letra; o botão ◐ troca tema claro/escuro; Marcador guarda o capítulo; o progresso fica salvo neste aparelho.</p></div>
  <div class="botoes"><button class="botao secundario" data-share>Compartilhar amostra</button><a class="botao secundario" href="#/biblioteca">Biblioteca</a></div></section>`;
