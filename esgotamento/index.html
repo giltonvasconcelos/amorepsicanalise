@@ -55,8 +55,22 @@ button.btn{width:100%;border:0;font:inherit;cursor:pointer}
 <div class="mini"><h3>No e-book completo</h3><ul><li>Autocobrança e culpa</li><li>Sinais de limite do corpo</li><li>Caminhos para pedir ajuda</li><li>Leitura breve no celular</li></ul></div>
 </div></section>
 
-<section id="amostra"><h2>Receba a amostra no seu e-mail</h2><p>Preencha nome e e-mail. O acesso à leitura chega direto na sua caixa de entrada.</p>
-<iframe title="Formulário Brevo para receber a amostra gratuita" src="https://c4b65432.sibforms.com/v2/serve/MUIFAKIFd8uOSdXQi2s4Q-6qij9IvtdGPV9q6r0oIB6LLcusasvh8TchKdOSgk-80FTMElU2X5mGNRq2rB09q9Zl5AZOYai5t74ByKgvQ0eYvhS-pYcts8DzgnELnxAtKsGqh0t693-S7xUikN--dQGWPzBGrTP3fIW93VTSDO8PFWrom7QQobBLL5jNjlASV_uxnxUGgaE5wYTdHg==" loading="lazy"></iframe></section>
+<section id="amostra"><h2>Receba a amostra agora</h2><p>Preencha nome e e-mail e toque em receber: a leitura abre <strong>imediatamente nesta tela</strong>, com opção de baixar o PDF. O mesmo acesso também chega ao seu e-mail, como reserva.</p>
+<form id="form-amostra" novalidate style="display:grid;gap:12px;max-width:520px">
+<label for="amostra-nome" style="font-weight:700;color:#14243D">Seu nome</label>
+<input id="amostra-nome" name="name" autocomplete="name" required maxlength="120" style="font-size:18px;padding:14px;border:2px solid #14243D;border-radius:10px;width:100%;box-sizing:border-box">
+<label for="amostra-email" style="font-weight:700;color:#14243D">Seu melhor e-mail</label>
+<input id="amostra-email" name="email" type="email" autocomplete="email" required style="font-size:18px;padding:14px;border:2px solid #14243D;border-radius:10px;width:100%;box-sizing:border-box">
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:16px"><input id="amostra-consentimento" type="checkbox" required style="width:22px;height:22px;margin-top:2px"> Autorizo o envio da amostra e de comunicações sobre a série Escuta do Cotidiano. Posso cancelar quando quiser.</label>
+<p id="amostra-erro" role="alert" style="color:#8B1E2D;font-weight:700;margin:0"></p>
+<button class="btn primary" type="submit" id="amostra-enviar">Receber amostra agora</button>
+</form><div id="amostra-liberada" hidden role="status" style="margin-top:18px;background:#EEF7EE;border:2px solid #2E7D32;border-radius:14px;padding:20px">
+<h3 style="margin:0 0 8px;color:#14243D;font-family:Georgia,serif;font-size:26px">Pronto! Sua amostra está liberada</h3>
+<p style="margin:0 0 16px">Leia agora, sem esperar o e-mail. Também enviamos o acesso para sua caixa de entrada, como reserva — confira spam/lixo eletrônico se não encontrar.</p>
+<div style="display:grid;gap:12px">
+<a class="btn primary" id="btn-ler-amostra" href="#" rel="nofollow">Ler a amostra agora</a>
+<a class="btn secondary" id="btn-baixar-amostra" href="#" download rel="nofollow">Baixar o PDF da amostra (12 páginas)</a>
+</div></div></section>
 
 <section><h2>Quer continuar a leitura?</h2><div class="price">
 <div class="card"><div class="off">Direto com o autor · lançamento</div><div class="old">De R$ 12,90</div><div class="value">R$ 10,32</div><p><strong>20% OFF</strong> comprando pelo canal próprio.</p><button class="btn primary" type="button" data-comprar>Comprar agora</button>
@@ -133,6 +147,47 @@ form.addEventListener('submit',function(e){
     erro.textContent='Não foi possível abrir o pagamento agora. Tente de novo ou use o link direto do Mercado Pago na página.';
   });
 });
+})();
+</script>
+
+<script>
+(function(){
+  var API='https://obwkbvdvizjuijaxsjlo.supabase.co/functions/v1';
+  var form=document.getElementById('form-amostra');
+  var painel=document.getElementById('amostra-liberada');
+  var erro=document.getElementById('amostra-erro');
+  var enviar=document.getElementById('amostra-enviar');
+  if(!form||!painel)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();erro.textContent='';
+    var nome=document.getElementById('amostra-nome').value.trim();
+    var email=document.getElementById('amostra-email').value.trim().toLowerCase();
+    var consent=document.getElementById('amostra-consentimento').checked;
+    if(!nome){erro.textContent='Informe seu nome para receber a amostra.';return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){erro.textContent='Confira o e-mail: ele precisa estar completo.';return;}
+    if(!consent){erro.textContent='Marque a autorização para liberarmos a amostra.';return;}
+    enviar.disabled=true;enviar.textContent='Liberando sua amostra…';
+    fetch(API+'/escuta-amostra-register',{
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body:JSON.stringify({name:nome,email:email,consent:true})
+    }).then(function(resp){
+      return resp.json().catch(function(){return {};}).then(function(d){return{ok:resp.ok,d:d};});
+    }).then(function(r){
+      if(r.ok&&r.d.leitura_url&&r.d.pdf_url){
+        document.getElementById('btn-ler-amostra').href=r.d.leitura_url;
+        document.getElementById('btn-baixar-amostra').href=r.d.pdf_url;
+        form.hidden=true;
+        painel.hidden=false;
+        painel.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+      throw new Error(r.d.error||'falha');
+    }).catch(function(){
+      enviar.disabled=false;enviar.textContent='Receber amostra agora';
+      erro.textContent='Não foi possível liberar agora. Confira os dados e tente de novo em instantes.';
+    });
+  });
 })();
 </script>
 </body></html>
