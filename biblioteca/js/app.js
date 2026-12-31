@@ -173,11 +173,11 @@ function progressoLivro() {
 async function biblioteca() {
   await carregarVolumes(); const p = estado.progresso;
   const liberado = acesso.estado === 'liberado' && livro;
-  app.innerHTML = `<section class="hero"><span class="selo">Biblioteca</span>
- <h1>Escuta do Cotidiano</h1><p class="sub">Leituras curtas para compreender o que pesa no cotidiano.</p>
- <div class="botoes" style="justify-content:center">
+  app.innerHTML = `<section class="hero-biblioteca">
+ <h1>Biblioteca</h1><p class="sub">Leituras curtas para o que pesa no cotidiano.</p>
+ <button class="faixa-instalar" data-install><strong>Instalar e-book para ler depois</strong><span>Acesso rápido, mesmo sem internet</span></button>
+ <div class="botoes botoes-topo">
  <button class="botao secundario" data-share>Compartilhar amostra</button>
- ${botaoInstalar()}
  <a class="botao secundario" href="#/codigo">Tenho um código</a></div></section>
  ${acesso.estado === 'verificando' ? '<div class="aviso">Confirmando seu acesso…</div>' : ''}
  ${acesso.mensagem ? `<div class="aviso">${acesso.mensagem}</div>` : ''}
@@ -186,8 +186,8 @@ async function biblioteca() {
  <div class="botoes"><a class="botao" href="${LINK_PUBLICO}">Comprar ou ler a amostra gratuita</a>
  <a class="botao secundario" href="#/codigo">Tenho um código</a></div></div>` : ''}
  <section class="grade">${volumes.map(v => `<article class="card">
- ${v.id === 'esgotamento' && liberado && capaUrl
-    ? `<img src="${capaUrl}" alt="Capa de ${v.title}">`
+ ${(window.CAPAS && window.CAPAS[v.id])
+    ? `<img class="capa-real" src="${window.CAPAS[v.id]}" alt="Capa de ${v.title}">`
     : `<div class="capa-placeholder"><div><strong>${v.title}</strong><span>${v.subtitle}</span></div></div>`}
  <h2>${v.title}</h2><p>${v.subtitle}</p>
  ${v.id === 'esgotamento'

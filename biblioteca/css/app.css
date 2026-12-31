@@ -42,3 +42,21 @@ html[data-theme=escuro] .capa-placeholder{background:#314B73}
 .capa-placeholder span{display:block;margin-top:.5rem;font-size:.95rem;opacity:.9}
 .aviso p{margin:.4rem 0}.aviso .botoes{margin-top:.8rem}
 .carregando{text-align:center;color:var(--suave);padding:3rem 1rem}
+
+/* Redesign aprovado 31/12/2026 */
+.hero-biblioteca{padding:.4rem 0 .2rem;text-align:left}
+.hero-biblioteca h1{font-size:clamp(2.4rem,9vw,4rem);margin:.2rem 0 .1rem}
+.hero-biblioteca .sub{font-family:Arial,sans-serif;font-size:1.08rem;margin:.1rem 0 1.1rem}
+.faixa-instalar{display:block;width:100%;border:0;border-radius:18px;background:var(--vinho);color:#fff;text-align:left;padding:1rem 1.15rem;cursor:pointer;font-family:Georgia,serif;box-shadow:0 10px 24px #6e243433}
+html[data-theme=escuro] .faixa-instalar{background:#8A3046}
+.faixa-instalar strong{display:block;font-size:1.35rem;line-height:1.2}
+.faixa-instalar span{display:block;font-family:Arial,sans-serif;margin-top:.25rem;opacity:.95}
+.botoes-topo{justify-content:flex-start}
+.grade{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{border-radius:22px;padding:.85rem}
+.card .capa-real{width:100%;aspect-ratio:394/630;object-fit:cover;border-radius:8px;display:block}
+.card h2{font-size:1.55rem;margin:.75rem .15rem .1rem}
+.card p{font-family:Arial,sans-serif;margin:.15rem .15rem}
+.card .botoes .botao{width:100%;border-radius:999px}
+.botao:disabled{background:#E9E1D3;color:#7A7264;border:0;opacity:1}
+@media(max-width:560px){.grade{grid-template-columns:1fr 1fr;gap:.8rem}.card{padding:.65rem}.card h2{font-size:1.28rem}.card p{font-size:.92rem;line-height:1.35}.faixa-instalar strong{font-size:1.22rem}}
