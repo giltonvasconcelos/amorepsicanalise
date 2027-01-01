@@ -1,7 +1,7 @@
-const CACHE = "amor-psicanalise-v10";
+const CACHE = "amor-psicanalise-v11-biblioteca";
 const SHELL = [
   "./", "./index.html", "./sobre.html", "./psicanalise.html", "./servicos.html",
-  "./projeto-social.html", "./conteudo.html", "./faq.html", "./contato.html",
+  "./projeto-social.html", "./faq.html", "./contato.html",
   "./privacidade.html", "./termos.html", "./offline.html",
   "./assets/css/style.css?v=7", "./assets/js/pwa.js", "./assets/js/main.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"

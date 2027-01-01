@@ -1,14 +1,6 @@
 ---
-title: Artigos & Reflexões
-layout: default
+layout: null
 ---
-
-# Artigos & Reflexões
-
-{% for artigo in site.artigos %}
-<div class="card-artigo">
-    <h2><a href="{{ artigo.url }}">{{ artigo.title }}</a></h2>
-    <p class="data">{{ artigo.date | date: "%d/%m/%Y" }}</p>
-    <p>{{ artigo.excerpt | default: "Clique para ler o artigo completo" }}</p>
-</div>
-{% endfor %}
+<meta http-equiv="refresh" content="0; url=https://giltonvasconcelos.github.io/links/biblioteca/#/artigos">
+<link rel="canonical" href="https://giltonvasconcelos.github.io/links/biblioteca/#/artigos">
+<p>Esta leitura agora fica na <a href="https://giltonvasconcelos.github.io/links/biblioteca/#/artigos">Biblioteca</a>.</p>
