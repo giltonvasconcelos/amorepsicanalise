@@ -1,4 +1,4 @@
-const CACHE = "amor-psicanalise-v12-menu-inferior";
+const CACHE = "amor-psicanalise-v13-artigos-site";
 const SHELL = [
   "./", "./index.html", "./sobre.html", "./psicanalise.html", "./servicos.html",
   "./projeto-social.html", "./faq.html", "./contato.html",
