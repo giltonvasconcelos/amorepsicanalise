@@ -311,3 +311,24 @@ html.ap-tema-escuro .logo{background:#2E7D5B;color:#fff}
 html.ap-tema-escuro .menu-btn{background:#2E7D5B;color:#fff}
 html.ap-contraste .logo,html.ap-contraste .menu-btn{background:#000;color:#fff}
 html.ap-tema-escuro.ap-contraste .logo,html.ap-tema-escuro.ap-contraste .menu-btn{background:#fff;color:#000}
+
+/* Menu inferior celular 01/01/2027: mesmo desenho da biblioteca, itens do site */
+.menu-inferior-site{display:none}
+@media(max-width:900px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .menu-inferior-site{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:#FFFDF8;border-top:1px solid #D9CFBE;padding:.35rem .4rem calc(.35rem + env(safe-area-inset-bottom));font-family:Arial,sans-serif;box-shadow:0 -6px 20px rgba(20,36,61,.10)}
+  .menu-inferior-site a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-height:54px;color:#5D6470;text-decoration:none;font-weight:bold;font-size:.72rem;line-height:1.1;border-radius:14px;padding:.2rem .05rem;text-align:center}
+  .menu-inferior-site a svg{width:24px;height:24px;flex:none}
+  .menu-inferior-site a.ativo{color:#6E2434;background:#F5EFE6}
+  .ap-install-banner{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+  .ap-leitura-toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+html.ap-tema-escuro .menu-inferior-site{background:#101B2B;border-top-color:#3A4050}
+html.ap-tema-escuro .menu-inferior-site a{color:#B9B0A0}
+html.ap-tema-escuro .menu-inferior-site a.ativo{color:#F0A8B5;background:#1B2A40}
+html.ap-contraste .menu-inferior-site{background:#fff;border-top:2px solid #000}
+html.ap-contraste .menu-inferior-site a{color:#000}
+html.ap-contraste .menu-inferior-site a.ativo{color:#000;background:#fff;outline:2px solid #000}
+html.ap-tema-escuro.ap-contraste .menu-inferior-site{background:#000;border-top-color:#fff}
+html.ap-tema-escuro.ap-contraste .menu-inferior-site a{color:#fff}
+html.ap-tema-escuro.ap-contraste .menu-inferior-site a.ativo{color:#fff;background:#000;outline:2px solid #fff}

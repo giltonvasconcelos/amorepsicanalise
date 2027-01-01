@@ -495,3 +495,24 @@
   atualizarBotoesVoz();
   atualizarRolar();
 })();
+
+/* Menu inferior celular 01/01/2027: Início Sobre Atendimento Biblioteca Contato */
+(function(){
+  if(document.querySelector('.menu-inferior-site')) return;
+  var path=window.location.pathname;
+  var icone=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';};
+  var itens=[
+    {href:'index.html',rotulo:'Início',ativo:/(^|\/)index\.html$|\/amorepsicanalise\/?$/.test(path),svg:icone('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>')},
+    {href:'sobre.html',rotulo:'Sobre',ativo:/sobre\.html$/.test(path),svg:icone('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>')},
+    {href:'servicos.html',rotulo:'Atendimento',ativo:/servicos\.html$/.test(path),svg:icone('<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/>')},
+    {href:'https://giltonvasconcelos.github.io/links/biblioteca/',rotulo:'Biblioteca',ativo:false,svg:icone('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>')},
+    {href:'contato.html',rotulo:'Contato',ativo:/contato\.html$/.test(path),svg:icone('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')}
+  ];
+  var nav=document.createElement('nav');
+  nav.className='menu-inferior-site';
+  nav.setAttribute('aria-label','Navegação do site');
+  nav.innerHTML=itens.map(function(i){
+    return '<a href="'+i.href+'"'+(i.ativo?' class="ativo" aria-current="page"':'')+'>'+i.svg+'<span>'+i.rotulo+'</span></a>';
+  }).join('');
+  document.body.appendChild(nav);
+})();

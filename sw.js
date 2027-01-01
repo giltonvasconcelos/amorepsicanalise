@@ -1,9 +1,9 @@
-const CACHE = "amor-psicanalise-v11-biblioteca";
+const CACHE = "amor-psicanalise-v12-menu-inferior";
 const SHELL = [
   "./", "./index.html", "./sobre.html", "./psicanalise.html", "./servicos.html",
   "./projeto-social.html", "./faq.html", "./contato.html",
   "./privacidade.html", "./termos.html", "./offline.html",
-  "./assets/css/style.css?v=7", "./assets/js/pwa.js", "./assets/js/main.js",
+  "./assets/css/style.css?v=8", "./assets/js/pwa.js", "./assets/js/main.js?v=8",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"
 ];
 self.addEventListener("install", (e) => {
