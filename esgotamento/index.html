@@ -16,6 +16,7 @@ h2{font-family:Georgia,serif;color:#14243D;font-size:30px;line-height:1.15;margi
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mini{background:#F5EFE6;border-radius:12px;padding:18px}.mini h3{color:#6E2434;margin:0 0 8px}.mini ul{font-size:16px}.mini li{padding:7px 0 7px 26px}
 iframe{width:100%;height:760px;border:0;background:#fff}.price{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{border:2px solid #6E2434;border-radius:14px;padding:20px;background:#FBF3F0}.card.alt{border-color:#ddd2c2;background:#fff}.old{text-decoration:line-through;color:#5b6068}.value{font-family:Georgia,serif;font-size:42px;color:#14243D;font-weight:700}.off{color:#6E2434;font-weight:900}
 .author{display:flex;gap:16px;align-items:flex-start}.gv{flex:0 0 56px;height:56px;border-radius:50%;background:#14243D;color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-weight:700}
+.canais{max-width:560px;margin:auto}.canais .amostra-btn{display:block;text-align:center;text-decoration:none;background:#EAF3F1;color:#17756D;border:2px solid #17756D;border-radius:14px;padding:18px;font-size:21px;font-weight:800}.canais .direto-btn{display:block;width:100%;text-align:center;background:#17756D;color:#fff;border:0;border-radius:14px;padding:20px 18px;margin-top:16px;cursor:pointer;font:inherit}.canais .direto-btn strong{display:block;font-size:24px}.canais .direto-btn span{display:block;font-size:17px;margin-top:4px}.canais h3{color:#26313D;font-size:21px;margin:28px 0 14px}.canal{display:flex;justify-content:space-between;align-items:center;gap:14px;text-decoration:none;background:#fff;border:1.5px solid #C9D4DC;border-radius:14px;padding:16px 18px;margin-top:12px;color:#26313D}.canal strong{display:block;font-size:21px}.canal small{display:block;color:#5F6B76;font-size:16px;margin-top:2px}.canal .seta{color:#17756D;font-size:28px;font-weight:800}.canal.em-breve{opacity:.75}.canais .reserve{display:block;text-align:center;margin-top:12px;font-size:14px;color:#5b6068}
 footer{text-align:center;color:#5b6068;font-size:14px;margin-top:26px}.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;box-shadow:0 10px 28px rgba(20,36,61,.28)}
 @media(max-width:640px){h1{font-size:44px}.sub{font-size:24px}.cols,.price{grid-template-columns:1fr}iframe{height:820px}section{padding:20px}.pain h2{font-size:27px}}
 .reserve{display:block;text-align:center;margin-top:10px;font-size:13px;color:#5b6068}
@@ -72,10 +73,14 @@ button.btn{width:100%;border:0;font:inherit;cursor:pointer}
 <a class="btn secondary" id="btn-baixar-amostra" href="#" download rel="nofollow">Baixar o PDF da amostra (12 páginas)</a>
 </div></div></section>
 
-<section><h2>Quer continuar a leitura?</h2><div class="price">
-<div class="card"><div class="off">Direto com o autor · lançamento</div><div class="old">De R$ 12,90</div><div class="value">R$ 10,32</div><p><strong>20% OFF</strong> comprando pelo canal próprio.</p><button class="btn primary" type="button" data-comprar>Comprar agora</button>
-<span class="reserve">Prefere o link direto? <a href="https://mpago.la/15SyS7P">Pagar pelo link do Mercado Pago</a> (liberação manual).</span></div>
-<div class="card alt"><div class="off">Amazon Kindle</div><div class="value">R$ 12,90</div><p>Alternativa complementar para quem prefere Kindle.</p><a class="btn secondary" href="https://a.co/d/05gSN3nI" target="_blank" rel="noopener">Comprar na Amazon Kindle</a></div>
+<section><h2>Quer continuar a leitura?</h2><div class="canais">
+<a class="amostra-btn" href="#amostra">Ler amostra grátis</a>
+<button class="direto-btn" type="button" data-comprar><strong>Comprar direto aqui</strong><span>R$ 10,32 · acesso imediato</span></button>
+<span class="reserve">Prefere o link direto? <a href="https://mpago.la/15SyS7P">Pagar pelo link do Mercado Pago</a> (liberação manual).</span>
+<h3>Outros canais · R$ 12,90</h3>
+<a class="canal" href="https://a.co/d/05gSN3nI" target="_blank" rel="noopener"><span><strong>Amazon Kindle</strong><small>ler no Kindle ou no app</small></span><span class="seta" aria-hidden="true">›</span></a>
+<a class="canal" href="https://payfast.greenn.com.br/221385/offer/PXINAT" target="_blank" rel="noopener"><span><strong>Greenn</strong><small>Pix, cartão ou boleto</small></span><span class="seta" aria-hidden="true">›</span></a>
+<div class="canal em-breve" aria-disabled="true"><span><strong>Google Play Livros</strong><small>em breve</small></span><span class="seta" aria-hidden="true">›</span></div>
 </div></section>
 
 <section class="author"><div class="gv">GV</div><div><h2>Gilton Vasconcelos</h2><p>Psicanalista clínico, registro ABP/PE 10.601. Escreve a série <strong>Escuta do Cotidiano</strong> para aproximar psicanálise e saúde mental da vida real, sem promessas fáceis.</p></div></section>
